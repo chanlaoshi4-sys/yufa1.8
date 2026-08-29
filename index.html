@@ -1,0 +1,1362 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bài 8: Ăn ở nhà hàng — 7 điểm ngữ pháp</title>
+<style>
+:root{
+  --gd:#2e7d32; --gp:#e8f5e9; --gp2:#f1f8f2; --gmu:#6b8f6f; --gdiv:#c8e6c9;
+  --bg:#fafdfb;
+}
+*{box-sizing:border-box}
+html{touch-action:manipulation}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"PingFang TC","Noto Sans TC",sans-serif;background:var(--bg);color:#1b2e1c;line-height:1.6;touch-action:manipulation}
+button, .wtag, .slot, .ochip, .qopt, .navbtn, .stab, .ctx-toggle, .match-sel{touch-action:manipulation;-webkit-tap-highlight-color:rgba(46,125,50,.15)}
+.page-header{display:flex;align-items:center;gap:14px;padding:18px 20px;background:#fff;border-bottom:1px solid var(--gdiv)}
+.page-header img{height:40px}
+.page-header .htext{display:flex;flex-direction:column;gap:3px}
+.page-header .htitle{font-size:17px;font-weight:700;color:var(--gd)}
+.page-header .hbadge{font-size:12px;color:var(--gmu)}
+.app{max-width:900px;margin:0 auto;padding:20px 16px 60px}
+.stabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.stab{padding:9px 14px;border:1.5px solid var(--gd);border-radius:20px;background:#fff;color:var(--gd);font-size:13px;font-weight:600;cursor:pointer;transition:all .15s}
+.stab:hover{background:var(--gp)}
+.stab.active{background:var(--gd);color:#fff}
+.ssec{display:none}
+.ssec.active{display:block}
+.card{background:#fff;border-radius:16px;padding:18px 20px;box-shadow:0 1px 3px rgba(0,0,0,.06);margin-bottom:16px}
+.ctitle{font-size:15px;font-weight:700;color:var(--gd);margin-bottom:4px}
+.csub{font-size:13px;color:var(--gmu);margin-bottom:14px}
+.gram-box{background:var(--gp2);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+.struct{font-weight:700;font-size:14.5px;color:var(--gd);margin-bottom:8px}
+.ex{font-size:14px;margin:5px 0;padding-left:2px}
+.ex .zh{display:block;font-size:12px;color:var(--gmu);margin-top:2px}
+.struct .zh{font-weight:400;font-size:12.5px;color:var(--gmu)}
+
+.wbank{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;padding:12px;background:var(--gp2);border-radius:12px}
+.wtag{padding:9px 15px;border-radius:16px;background:#fff;border:1.5px solid var(--gd);color:var(--gd);font-size:13.5px;cursor:pointer;transition:background .1s,color .1s;user-select:none}
+.wtag:hover{background:var(--gp)}
+.wtag:active{background:var(--gd);color:#fff}
+.wtag.used{opacity:.35;pointer-events:none}
+.wtag.sel{background:var(--gd);color:#fff}
+.fill-row{font-size:14.5px;margin:10px 0;line-height:2.4}
+.fill-zh{font-size:12px;color:var(--gmu);margin:-6px 0 10px 0}
+.fill-newvocab{font-size:11.5px;color:#b5651d;margin:-4px 0 10px 0;font-style:italic}
+.order-newvocab{font-size:11.5px;color:#b5651d;margin:-4px 0 10px 0;font-style:italic}
+.slot{display:inline-block;min-width:76px;min-height:30px;border-bottom:2px solid var(--gd);padding:4px 8px;cursor:pointer;color:var(--gd);font-weight:600;text-align:center;user-select:none}
+.slot.empty::after{content:"___"; color:#b6cdb8}
+.slot.correct{color:#2e7d32}
+.slot.wrong{color:#c62828;text-decoration:line-through}
+.sbar{display:flex;align-items:center;gap:10px;margin-top:12px}
+.cbtn{padding:9px 18px;border:none;border-radius:20px;background:var(--gd);color:#fff;font-size:13.5px;font-weight:600;cursor:pointer}
+.rbtn{padding:9px 18px;border:1.5px solid var(--gd);border-radius:20px;background:#fff;color:var(--gd);font-size:13.5px;font-weight:600;cursor:pointer}
+.snum{font-size:13px;color:var(--gmu);margin-right:auto}
+
+.qblock{background:var(--gp2);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+.qtext{font-size:14.5px;font-weight:600;margin-bottom:10px}
+.qtext .zh{display:block;font-size:12px;font-weight:400;color:var(--gmu);margin-top:3px}
+.qopt{display:block;width:100%;text-align:left;padding:9px 13px;margin:6px 0;border:1.5px solid var(--gdiv);border-radius:10px;background:#fff;cursor:pointer;font-size:13.5px}
+.qopt:hover{background:var(--gp2)}
+.qopt.correct{border-color:#2e7d32;background:#e8f5e9;font-weight:600}
+.qopt.wrong{border-color:#c62828;background:#fdecea}
+.qexp{font-size:12.5px;color:var(--gmu);margin-top:8px;padding-top:8px;border-top:1px dashed var(--gdiv)}
+
+.order-label{font-size:12px;font-weight:700;color:var(--gmu);margin:4px 0 6px;display:flex;align-items:center;gap:5px}
+.orow{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;min-height:44px;padding:10px;border-radius:10px;align-items:center}
+.orow.oanswer{background:#fff;border:2px dashed var(--gdiv)}
+.orow.oanswer.filled{border-style:solid;border-color:var(--gd);background:var(--gp2)}
+.orow.obank{background:var(--gp2);border:1.5px solid var(--gdiv)}
+.oplaceholder{color:#a9c2ab;font-size:13px;font-style:italic}
+.ochip{padding:7px 12px;border-radius:14px;background:#fff;border:1.5px solid var(--gd);color:var(--gd);font-size:13.5px;cursor:pointer}
+.ochip.used{opacity:.35;pointer-events:none}
+.oresult{font-size:12.5px;margin-top:-6px;margin-bottom:8px;min-height:16px;font-weight:600}
+.oresult.ok{color:#2e7d32}
+.oresult.bad{color:#c62828}
+
+.ctx-card{background:var(--gp2);border-radius:12px;padding:14px 16px;margin-bottom:14px}
+.ctx-tag{display:inline-block;font-size:11.5px;font-weight:700;color:var(--gd);background:#fff;border-radius:10px;padding:3px 9px;margin-bottom:8px}
+.ctx-prompt{font-size:14px;margin-bottom:10px}
+.ctx-prompt .zh{display:block;font-size:12px;color:var(--gmu);margin-top:3px}
+.chat-bubble{background:#fff;border-radius:12px;padding:10px 14px;margin-bottom:10px;font-size:13.5px;display:inline-block}
+.chat-bubble .zh{display:block;font-size:11.5px;color:var(--gmu);margin-top:3px}
+.ctx-ta{width:100%;min-height:56px;border:1.5px solid var(--gdiv);border-radius:10px;padding:10px 12px;font-size:13.5px;font-family:inherit;resize:vertical}
+.ctx-toggle{margin-top:8px;padding:7px 13px;border:1.5px solid var(--gd);border-radius:16px;background:#fff;color:var(--gd);font-size:12.5px;cursor:pointer}
+.ctx-sample{display:none;margin-top:8px;padding:10px 12px;background:#fff;border-left:3px solid var(--gd);border-radius:6px;font-size:13.5px}
+.ctx-sample.show{display:block}
+.ctx-sample .zh{display:block;font-size:11.5px;color:var(--gmu);margin-top:3px}
+.ctx-note{font-size:11.5px;color:var(--gmu);margin-top:10px;font-style:italic}
+
+.match-row{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.match-left{flex:0 0 160px;font-size:14px;font-weight:600}
+.match-sel{flex:1;padding:8px 10px;border:1.5px solid var(--gdiv);border-radius:10px;font-size:13.5px;font-family:inherit}
+.match-sel.correct{border-color:#2e7d32;background:#e8f5e9}
+.match-sel.wrong{border-color:#c62828;background:#fdecea}
+
+.page-footer{max-width:900px;margin:0 auto;padding:20px 16px 40px;text-align:center;color:var(--gmu);font-size:12px}
+
+#fxLayer { position: fixed; inset: 0; pointer-events: none; z-index: 1000; overflow: hidden; }
+.fx-pop { position: absolute; font-size: 2.2rem; animation: fxPopFloat 0.9s ease-out forwards; transform: translate(-50%, -50%); }
+@keyframes fxPopFloat {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
+  15% { opacity: 1; transform: translate(-50%, -60%) scale(1.2); }
+  100% { opacity: 0; transform: translate(-50%, -140%) scale(1); }
+}
+@keyframes fxCorrectPulse { 0% { transform: scale(1); } 35% { transform: scale(1.05); box-shadow: 0 0 0 6px rgba(46,125,50,0.15); } 100% { transform: scale(1); } }
+@keyframes fxWrongShake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-8px); } 40% { transform: translateX(8px); } 60% { transform: translateX(-6px); } 80% { transform: translateX(6px); } }
+.fx-correct-pulse { animation: fxCorrectPulse 0.45s ease; border-radius: 10px; }
+.fx-wrong-shake { animation: fxWrongShake 0.45s ease; border-radius: 10px; }
+.confetti-piece { position: absolute; top: -20px; width: 8px; height: 14px; opacity: 0.9; animation: confettiFall 1.7s ease-in forwards; }
+@keyframes confettiFall { 0% { transform: translateY(0) rotate(0deg); opacity: 1; } 100% { transform: translateY(70vh) rotate(560deg); opacity: 0; } }
+</style>
+</head>
+<body>
+<div id="fxLayer"></div>
+<div class="page-header">
+  
+  <div class="htext">
+    <div class="htitle">Bài 8: Ăn ở nhà hàng — 7 điểm ngữ pháp</div>
+    <div class="hbadge">A1 · Chọn điểm ngữ pháp muốn học ở bên trái</div>
+  </div>
+</div>
+<div class="lesson-wrap">
+  <div class="lesson-nav">
+    <div class="lesson-nav-title">📚 Chọn điểm ngữ pháp</div>
+    <button class="navbtn active" onclick="switchChapter('ch131', this)">1. Đặt (đa nghĩa) — Đặt bàn/Phòng/Vé/Cọc...<span class="navzh">訂（多用途動詞）</span></button>
+    <button class="navbtn" onclick="switchChapter('ch132', this)">2. V + trước / V + sau<span class="navzh">先V / 後V</span></button>
+    <button class="navbtn" onclick="switchChapter('ch133', this)">3. Xin + V / Xin + (ai) + N<span class="navzh">請/敬 · 要/申請</span></button>
+    <button class="navbtn" onclick="switchChapter('ch134', this)">4. Adj/V + nhất — So sánh tuyệt đối<span class="navzh">最 Adj / 最 V</span></button>
+    <button class="navbtn" onclick="switchChapter('ch135', this)">5. Thứ nhất / Duy nhất / Nhất định<span class="navzh">第一 / 唯一 / 一定</span></button>
+    <button class="navbtn" onclick="switchChapter('ch136', this)">6. N + nào/gì/đâu + cũng + Adj/V<span class="navzh">什麼/每 + N + 都 Adj/V</span></button>
+    <button class="navbtn" onclick="switchChapter('ch137', this)">7. Ngại + V / Càng...càng... / Rủ<span class="navzh">懶得 · 越...越... · 邀請</span></button>
+  </div>
+  <div class="lesson-content">
+  <div id="ch131" class="chapter-sec active">
+<div class="app" style="padding:0;max-width:none">
+  <div class="stabs">
+    <button class="stab active" onclick="switchSec('tabsg131', this)">📖 Công thức</button>
+    <button class="stab" onclick="switchSec('tabfill131', this)">✏️ Điền câu</button>
+    <button class="stab" onclick="switchSec('taborder131', this)">🔀 Sắp xếp câu</button>
+    <button class="stab" onclick="switchSec('tabmcq131', this)">✅ Trắc nghiệm</button>
+    <button class="stab" onclick="switchSec('tabctx131', this)">🌐 Vận dụng</button>
+  </div>
+  <div id="tabsg131" class="ssec active">
+
+  <div class="card">
+    <div class="ctitle">语法 Đặt — động từ đa dụng, kết hợp với nhiều danh từ</div>
+    <div class="csub">"đặt" mang nghĩa "đặt trước/đăng ký/dành riêng" trong rất nhiều ngữ cảnh khác nhau.</div>
+
+    <div class="gram-box">
+      <div class="struct">Đặt bàn / Đặt phòng / Đặt vé <span class="zh">訂桌/訂位 · 訂房 · 訂票</span></div>
+      <div class="ex">Anh chị <b>đặt bàn</b> mấy người ạ?<span class="zh">您們訂位幾位？</span></div>
+      <div class="ex">Em vừa <b>đặt phòng</b> đôi cho chị rồi nhé.<span class="zh">我剛幫妳訂雙人房了喔。</span></div>
+      <div class="ex">Em <b>đặt vé</b> máy bay đi Hà Nội chưa?<span class="zh">你訂去河內的機票了嗎？</span></div>
+    </div>
+
+    <div class="gram-box">
+      <div class="struct">Đặt đồ ăn / Đặt hàng / Đặt đồ uống / Đặt xe <span class="zh">訂餐/點外賣 · 訂貨/下單 · 訂飲料 · 訂車</span></div>
+      <div class="ex">Để em <b>đặt đồ ăn</b> nhé.<span class="zh">讓我來點外賣吧。</span></div>
+      <div class="ex">Cô ấy vừa <b>đặt hàng</b> trên Shopee.<span class="zh">她剛剛在蝦皮上下單。</span></div>
+    </div>
+
+    <div class="gram-box">
+      <div class="struct">Đặt trước / Đặt cọc <span class="zh">預定 · 付押金</span></div>
+      <div class="ex">Ngày mai em phải <b>đặt cọc</b> tiền thuê nhà.<span class="zh">明天我要付租房子的押金。</span></div>
+    </div>
+
+    <div class="gram-box">
+      <div class="struct">Đặt tên / Đặt câu <span class="zh">取名 · 造句</span></div>
+      <div class="ex">Bố mẹ <b>đặt tên</b> em là Lan.<span class="zh">我爸媽給我取名"Lan"。</span></div>
+      <div class="ex">Em hãy <b>đặt câu</b> với từ này.<span class="zh">用這個詞來造句。</span></div>
+    </div>
+  </div>
+
+  </div>
+  <div id="tabfill131" class="ssec">
+
+  <div class="card">
+    <div class="ctitle">✏️ 填空 Điền từ đúng vào chỗ trống</div>
+    <div class="csub">Chọn cụm từ phù hợp rồi bấm vào chỗ trống. 选择合适的词组，点击对应空格。</div>
+    <div class="wbank" id="wb131"></div>
+    <div id="wb131-sents"></div>
+    <div class="sbar">
+      <button class="cbtn" onclick="checkWB('wb131')">Kiểm tra 检查</button>
+      <button class="rbtn" onclick="resetWB('wb131')">重做 Làm lại</button>
+    </div>
+  </div>
+
+  </div>
+  <div id="taborder131" class="ssec">
+
+  <div class="card">
+    <div class="ctitle">🔀 排序 Sắp xếp thành câu đúng</div>
+    <div class="csub">Bấm vào các từ theo đúng thứ tự. 按正确顺序点击词语。</div>
+    <div id="order131"></div>
+  </div>
+
+  </div>
+  <div id="tabmcq131" class="ssec">
+
+  <div class="card">
+    <div class="ctitle">✅ 情境选择 Trắc nghiệm tình huống</div>
+    <div class="sbar"><span class="snum" id="mcqs131">0 / 0</span><button class="rbtn" onclick="resetMCQ('mcq131',mcqData131,'mcqs131')">重做 Làm lại</button></div>
+    <div id="mcq131-quiz"></div>
+  </div>
+
+  </div>
+  <div id="tabctx131" class="ssec">
+
+  <div class="card">
+    <div class="ctitle">🌐 综合运用 Vận dụng đa ngữ cảnh</div>
+    <div class="csub">Không có đáp án duy nhất — hãy tự viết câu trả lời, sau đó bấm "Xem gợi ý" để đối chiếu. 没有唯一答案，请自己写答案，再查看参考。</div>
+
+    <div class="ctx-card">
+      <span class="ctx-tag">💬 HỘI THOẠI</span>
+      <div class="ctx-prompt">Bạn gọi điện đặt bàn ở nhà hàng cho 4 người. Hãy viết câu, dùng "đặt bàn".
+      <span class="zh">你打电话去餐厅订4人的位子。请用"đặt bàn"写一句。</span></div>
+      <textarea class="ctx-ta" placeholder="Viết câu của bạn..."></textarea>
+      <button class="ctx-toggle" onclick="toggleSample('s1-131')">💡 Xem gợi ý đáp án tham khảo</button>
+      <div class="ctx-sample" id="s1-131">Tôi muốn <b>đặt bàn</b> cho 4 người tối nay.<span class="zh">我想订今晚4人的位子。</span></div>
+    </div>
+
+    <div class="ctx-card">
+      <span class="ctx-tag">📱 NHẮN TIN</span>
+      <div class="chat-bubble">Tuần sau mình đi Đà Nẵng đó, bạn giúp mình với!<span class="zh">下周我要去岘港了，帮帮我吧！</span></div>
+      <div class="ctx-prompt">Hãy nhờ bạn đặt vé máy bay giúp, dùng "đặt vé".<span class="zh">请用"đặt vé"请对方帮忙订机票。</span></div>
+      <textarea class="ctx-ta" placeholder="Viết tin nhắn trả lời..."></textarea>
+      <button class="ctx-toggle" onclick="toggleSample('s2-131')">💡 Xem gợi ý đáp án tham khảo</button>
+      <div class="ctx-sample" id="s2-131">Bạn <b>đặt vé</b> máy bay giúp mình được không?<span class="zh">你能帮我订机票吗？</span></div>
+    </div>
+
+    <div class="ctx-card">
+      <span class="ctx-tag">🖼️ MÔ TẢ TÌNH HUỐNG</span>
+      <div class="ctx-prompt">🏠 Tình huống: bạn thuê nhà, cần đặt cọc trước một khoản tiền. Viết 1 câu, dùng "đặt cọc".
+      <span class="zh">情景：你租房子，需要先付一笔押金。请用"đặt cọc"写一句。</span></div>
+      <textarea class="ctx-ta" placeholder="Viết câu của bạn..."></textarea>
+      <button class="ctx-toggle" onclick="toggleSample('s3-131')">💡 Xem gợi ý đáp án tham khảo</button>
+      <div class="ctx-sample" id="s3-131">Tôi đã <b>đặt cọc</b> 2 triệu để giữ phòng.<span class="zh">我已经付了200万押金来保留房间。</span></div>
+    </div>
+
+    <div class="ctx-card">
+      <span class="ctx-tag">📝 VIẾT ĐOẠN NGẮN</span>
+      <div class="ctx-prompt">Hãy viết đoạn 3-4 câu dùng ít nhất 3 cụm từ với "đặt".
+      <span class="zh">请写3-4句话，至少使用三个含"đặt"的词组。</span></div>
+      <textarea class="ctx-ta" style="min-height:96px" placeholder="Viết đoạn văn của bạn..."></textarea>
+      <button class="ctx-toggle" onclick="toggleSample('s4-131')">💡 Xem gợi ý đáp án tham khảo</button>
+      <div class="ctx-sample" id="s4-131">Tuần sau tôi đi du lịch nên đã <b>đặt vé</b> máy bay và <b>đặt phòng</b> khách sạn rồi. Tối nay tôi còn phải <b>đặt bàn</b> ăn tối cho cả gia đình nữa.
+      <span class="zh">下周我要去旅行，所以已经订了机票和订了酒店的房间。今晚我还得帮全家订晚餐的位子。</span></div>
+    </div>
+    <div class="ctx-note">Đây chỉ là gợi ý — câu của bạn có thể khác mà vẫn đúng ngữ pháp. 这只是参考答案，你的句子只要语法正确即可。</div>
+  </div>
+
+  </div>
+</div>
+  </div>
+  <div id="ch132" class="chapter-sec">
+<div class="app" style="padding:0;max-width:none">
+  <div class="stabs">
+    <button class="stab active" onclick="switchSec('tabsg132', this)">📖 Công thức</button>
+    <button class="stab" onclick="switchSec('tabfill132', this)">✏️ Điền câu</button>
+    <button class="stab" onclick="switchSec('taborder132', this)">🔀 Sắp xếp câu</button>
+    <button class="stab" onclick="switchSec('tabmcq132', this)">✅ Trắc nghiệm</button>
+    <button class="stab" onclick="switchSec('tabctx132', this)">🌐 Vận dụng</button>
+  </div>
+  <div id="tabsg132" class="ssec active">
+
+  <div class="card">
+    <div class="ctitle">语法 V + trước / V + sau — thứ tự làm việc</div>
+    <div class="csub">"trước" và "sau" đứng sau động từ để chỉ việc nào làm đầu tiên, việc nào làm sau.</div>
+
+    <div class="gram-box">
+      <div class="struct">V + trước — làm việc này đầu tiên <span class="zh">先 V</span></div>
+      <div class="ex"><b>Nhận hàng trước</b>, thanh toán sau.<span class="zh">先收貨，後付款。</span></div>
+      <div class="ex">Em <b>đi mua vé trước</b> đi.<span class="zh">你先去買票吧。</span></div>
+    </div>
+
+    <div class="gram-box">
+      <div class="struct">V + sau — làm việc này sau, để lát nữa <span class="zh">後/再 V</span></div>
+      <div class="ex">Anh đi trước đi, em <b>đi sau</b>.<span class="zh">你先走吧，我隨後就到。</span></div>
+      <div class="ex">Bây giờ em đang bận, chuyện này <b>nói sau</b> nhé.<span class="zh">我現在正忙，這件事晚點再說吧。</span></div>
+      <div class="ex">Con <b>ăn cơm trước</b> đi, rồi <b>đi chơi sau</b>.<span class="zh">你先吃飯，然後再去玩。</span></div>
+    </div>
+  </div>
+
+  </div>
+  <div id="tabfill132" class="ssec">
+
+  <div class="card">
+    <div class="ctitle">✏️ 填空 Điền từ đúng vào chỗ trống</div>
+    <div class="csub">Chọn "trước" hoặc "sau" rồi bấm vào chỗ trống. 选择正确的词，点击对应空格。</div>
+    <div class="wbank" id="wb132"></div>
+    <div id="wb132-sents"></div>
+    <div class="sbar">
+      <button class="cbtn" onclick="checkWB('wb132')">Kiểm tra 检查</button>
+      <button class="rbtn" onclick="resetWB('wb132')">重做 Làm lại</button>
+    </div>
+  </div>
+
+  </div>
+  <div id="taborder132" class="ssec">
+
+  <div class="card">
+    <div class="ctitle">🔀 排序 Sắp xếp thành câu đúng</div>
+    <div class="csub">Bấm vào các từ theo đúng thứ tự. 按正确顺序点击词语。</div>
+    <div id="order132"></div>
+  </div>
+
+  </div>
+  <div id="tabmcq132" class="ssec">
+
+  <div class="card">
+    <div class="ctitle">✅ 情境选择 Trắc nghiệm tình huống</div>
+    <div class="sbar"><span class="snum" id="mcqs132">0 / 0</span><button class="rbtn" onclick="resetMCQ('mcq132',mcqData132,'mcqs132')">重做 Làm lại</button></div>
+    <div id="mcq132-quiz"></div>
+  </div>
+
+  </div>
+  <div id="tabctx132" class="ssec">
+
+  <div class="card">
+    <div class="ctitle">🌐 综合运用 Vận dụng đa ngữ cảnh</div>
+    <div class="csub">Không có đáp án duy nhất — hãy tự viết câu trả lời, sau đó bấm "Xem gợi ý" để đối chiếu. 没有唯一答案，请自己写答案，再查看参考。</div>
+
+    <div class="ctx-card">
+      <span class="ctx-tag">💬 HỘI THOẠI</span>
+      <div class="ctx-prompt">Bạn và bạn mình chuẩn bị ra ngoài, hãy đề nghị ai đi trước. Viết câu, dùng "đi trước".
+      <span class="zh">你和朋友准备出门，请提议谁先走。请用"đi trước"写一句。</span></div>
+      <textarea class="ctx-ta" placeholder="Viết câu của bạn..."></textarea>
+      <button class="ctx-toggle" onclick="toggleSample('s1-132')">💡 Xem gợi ý đáp án tham khảo</button>
+      <div class="ctx-sample" id="s1-132">Bạn <b>đi trước</b> đi, mình xong việc rồi theo sau.<span class="zh">你先走吧，我做完事再跟上。</span></div>
+    </div>
+
+    <div class="ctx-card">
+      <span class="ctx-tag">📱 NHẮN TIN</span>
+      <div class="chat-bubble">Mình có chuyện muốn nói với bạn.<span class="zh">我有事想跟你说。</span></div>
+      <div class="ctx-prompt">Bạn đang bận, hãy xin để lát nữa nói, dùng "nói sau".<span class="zh">你正在忙，请用"nói sau"要求晚点再说。</span></div>
+      <textarea class="ctx-ta" placeholder="Viết tin nhắn trả lời..."></textarea>
+      <button class="ctx-toggle" onclick="toggleSample('s2-132')">💡 Xem gợi ý đáp án tham khảo</button>
+      <div class="ctx-sample" id="s2-132">Mình đang bận, <b>nói sau</b> được không?<span class="zh">我在忙，晚点再说可以吗？</span></div>
+    </div>
+
+    <div class="ctx-card">
+      <span class="ctx-tag">🖼️ MÔ TẢ TÌNH HUỐNG</span>
+      <div class="ctx-prompt">🛍️ Tình huống: khi mua hàng online, thường nhận hàng rồi mới thanh toán. Viết 1 câu, dùng "trước...sau".
+      <span class="zh">情景：网购通常先收货再付款。请用"trước...sau"写一句。</span></div>
+      <textarea class="ctx-ta" placeholder="Viết câu của bạn..."></textarea>
+      <button class="ctx-toggle" onclick="toggleSample('s3-132')">💡 Xem gợi ý đáp án tham khảo</button>
+      <div class="ctx-sample" id="s3-132">Mua hàng online, thường <b>nhận hàng trước</b>, <b>thanh toán sau</b>.<span class="zh">网购通常先收货，后付款。</span></div>
+    </div>
+
+    <div class="ctx-card">
+      <span class="ctx-tag">📝 VIẾT ĐOẠN NGẮN</span>
+      <div class="ctx-prompt">Hãy viết đoạn 3-4 câu dùng cả "trước" và "sau" theo cấu trúc này.
+      <span class="zh">请写3-4句话，同时使用这个结构的"trước"和"sau"。</span></div>
+      <textarea class="ctx-ta" style="min-height:96px" placeholder="Viết đoạn văn của bạn..."></textarea>
+      <button class="ctx-toggle" onclick="toggleSample('s4-132')">💡 Xem gợi ý đáp án tham khảo</button>
+      <div class="ctx-sample" id="s4-132">Buổi sáng, tôi <b>tập thể dục trước</b>, <b>ăn sáng sau</b>. Đến công ty, tôi <b>kiểm tra email trước</b>, các việc khác làm sau.
+      <span class="zh">早上，我先运动，再吃早餐。到公司，我先看邮件，其他事情之后再做。</span></div>
+    </div>
+    <div class="ctx-note">Đây chỉ là gợi ý — câu của bạn có thể khác mà vẫn đúng ngữ pháp. 这只是参考答案，你的句子只要语法正确即可。</div>
+  </div>
+
+  </div>
+</div>
+  </div>
+  <div id="ch133" class="chapter-sec">
+<div class="app" style="padding:0;max-width:none">
+  <div class="stabs">
+    <button class="stab active" onclick="switchSec('tabsg133', this)">📖 Công thức</button>
+    <button class="stab" onclick="switchSec('tabfill133', this)">✏️ Điền câu</button>
+    <button class="stab" onclick="switchSec('taborder133', this)">🔀 Sắp xếp câu</button>
+    <button class="stab" onclick="switchSec('tabmcq133', this)">✅ Trắc nghiệm</button>
+    <button class="stab" onclick="switchSec('tabctx133', this)">🌐 Vận dụng</button>
+  </div>
+  <div id="tabsg133" class="ssec active">
+
+  <div class="card">
+    <div class="ctitle">语法 Xin — tiền tố lịch sự trước động từ, và xin điều gì đó từ ai</div>
+    <div class="csub">"Xin" đứng trước động từ để lịch sự hoá câu nói, hoặc đứng trước danh từ để xin/yêu cầu điều gì đó.</div>
+
+    <div class="gram-box">
+      <div class="struct">Xin + V — tiền tố lịch sự <span class="zh">請/敬 + V</span></div>
+      <div class="ex"><b>Xin</b> chào, <b>xin</b> cảm ơn, <b>xin</b> lỗi, <b>xin</b> phép.<span class="zh">您好、謝謝、對不起、請允許。</span></div>
+      <div class="ex">Em <b>xin phép</b> về trước ạ.<span class="zh">請容我先離開。</span></div>
+      <div class="ex"><b>Xin hỏi</b>, hồ Hoàn Kiếm đi đường nào? (= Cho hỏi)<span class="zh">請問，還劍湖怎麼走？</span></div>
+    </div>
+
+    <div class="gram-box">
+      <div class="struct">Xin + (ai) + N — xin/yêu cầu điều gì đó từ ai <span class="zh">向（誰）要/申請 + N</span></div>
+      <div class="ex">Đứa bé <b>xin</b> mẹ tiền mua kẹo.<span class="zh">小孩跟媽媽要錢買糖果。</span></div>
+      <div class="ex">Tôi đến đại sứ quán để <b>xin</b> visa.<span class="zh">我去大使館申請簽證。</span></div>
+      <div class="ex">Năm nay anh sẽ <b>xin</b> học bổng đi Đài Loan du học.<span class="zh">今年我要申請去台灣留學的獎學金。</span></div>
+      <div class="ex">Sau Tết em có dự định <b>xin</b> việc ở đâu chưa?<span class="zh">過年後你有打算去哪裡找工作嗎？</span></div>
+    </div>
+  </div>
+
+  </div>
+  <div id="tabfill133" class="ssec">
+
+  <div class="card">
+    <div class="ctitle">✏️ 填空 Điền từ đúng vào chỗ trống</div>
+    <div class="csub">Chọn cụm từ phù hợp rồi bấm vào chỗ trống. 选择合适的词组，点击对应空格。</div>
+    <div class="wbank" id="wb133"></div>
+    <div id="wb133-sents"></div>
+    <div class="sbar">
+      <button class="cbtn" onclick="checkWB('wb133')">Kiểm tra 检查</button>
+      <button class="rbtn" onclick="resetWB('wb133')">重做 Làm lại</button>
+    </div>
+  </div>
+
+  </div>
+  <div id="taborder133" class="ssec">
+
+  <div class="card">
+    <div class="ctitle">🔀 排序 Sắp xếp thành câu đúng</div>
+    <div class="csub">Bấm vào các từ theo đúng thứ tự. 按正确顺序点击词语。</div>
+    <div id="order133"></div>
+  </div>
+
+  </div>
+  <div id="tabmcq133" class="ssec">
+
+  <div class="card">
+    <div class="ctitle">✅ 情境选择 Trắc nghiệm tình huống</div>
+    <div class="sbar"><span class="snum" id="mcqs133">0 / 0</span><button class="rbtn" onclick="resetMCQ('mcq133',mcqData133,'mcqs133')">重做 Làm lại</button></div>
+    <div id="mcq133-quiz"></div>
+  </div>
+
+  </div>
+  <div id="tabctx133" class="ssec">
+
+  <div class="card">
+    <div class="ctitle">🌐 综合运用 Vận dụng đa ngữ cảnh</div>
+    <div class="csub">Không có đáp án duy nhất — hãy tự viết câu trả lời, sau đó bấm "Xem gợi ý" để đối chiếu. 没有唯一答案，请自己写答案，再查看参考。</div>
+
+    <div class="ctx-card">
+      <span class="ctx-tag">💬 HỘI THOẠI</span>
+      <div class="ctx-prompt">Bạn muốn xin phép rời khỏi cuộc họp trước vì có việc gấp. Hãy viết câu, dùng "xin phép".
+      <span class="zh">你想因急事请求先离开会议。请用"xin phép"写一句。</span></div>
+      <textarea class="ctx-ta" placeholder="Viết câu của bạn..."></textarea>
+      <button class="ctx-toggle" onclick="toggleSample('s1-133')">💡 Xem gợi ý đáp án tham khảo</button>
+      <div class="ctx-sample" id="s1-133">Em <b>xin phép</b> ra ngoài một chút ạ, có việc gấp.<span class="zh">我请求出去一下，有急事。</span></div>
+    </div>
+
+    <div class="ctx-card">
+      <span class="ctx-tag">📱 NHẮN TIN</span>
+      <div class="chat-bubble">Bạn không biết đường đến chỗ hẹn à?<span class="zh">你不知道怎么去约定地点吗？</span></div>
+      <div class="ctx-prompt">Hãy hỏi đường lịch sự, dùng "Xin hỏi".<span class="zh">请用"Xin hỏi"礼貌地问路。</span></div>
+      <textarea class="ctx-ta" placeholder="Viết tin nhắn trả lời..."></textarea>
+      <button class="ctx-toggle" onclick="toggleSample('s2-133')">💡 Xem gợi ý đáp án tham khảo</button>
+      <div class="ctx-sample" id="s2-133"><b>Xin hỏi</b>, quán cà phê đó ở đường nào vậy?<span class="zh">请问，那家咖啡厅在哪条路呢？</span></div>
+    </div>
+
+    <div class="ctx-card">
+      <span class="ctx-tag">🖼️ MÔ TẢ TÌNH HUỐNG</span>
+      <div class="ctx-prompt">🎓 Tình huống: bạn muốn nộp đơn xin học bổng đi du học. Viết 1 câu, dùng "xin học bổng".
+      <span class="zh">情景：你想申请去留学的奖学金。请用"xin học bổng"写一句。</span></div>
+      <textarea class="ctx-ta" placeholder="Viết câu của bạn..."></textarea>
+      <button class="ctx-toggle" onclick="toggleSample('s3-133')">💡 Xem gợi ý đáp án tham khảo</button>
+      <div class="ctx-sample" id="s3-133">Tôi đang chuẩn bị hồ sơ để <b>xin học bổng</b> đi Nhật.<span class="zh">我正在准备资料去申请去日本的奖学金。</span></div>
+    </div>
+
+    <div class="ctx-card">
+      <span class="ctx-tag">📝 VIẾT ĐOẠN NGẮN</span>
+      <div class="ctx-prompt">Hãy viết đoạn 3-4 câu dùng cả "Xin+V" và "Xin+ai+N".
+      <span class="zh">请写3-4句话，同时使用"Xin+V"和"Xin+誰+N"。</span></div>
+      <textarea class="ctx-ta" style="min-height:96px" placeholder="Viết đoạn văn của bạn..."></textarea>
+      <button class="ctx-toggle" onclick="toggleSample('s4-133')">💡 Xem gợi ý đáp án tham khảo</button>
+      <div class="ctx-sample" id="s4-133"><b>Xin</b> tự giới thiệu, tôi tên là Mai. Sau Tết tôi có dự định <b>xin việc</b> ở một công ty du lịch. Nếu có gì chưa rõ, mong mọi người thông cảm.
+      <span class="zh">请容我自我介绍，我叫梅。过年后我打算去一家旅游公司找工作。如果有什么不清楚的地方，请大家见谅。</span></div>
+    </div>
+    <div class="ctx-note">Đây chỉ là gợi ý — câu của bạn có thể khác mà vẫn đúng ngữ pháp. 这只是参考答案，你的句子只要语法正确即可。</div>
+  </div>
+
+  </div>
+</div>
+  </div>
+  <div id="ch134" class="chapter-sec">
+<div class="app" style="padding:0;max-width:none">
+  <div class="stabs">
+    <button class="stab active" onclick="switchSec('tabsg134', this)">📖 Công thức</button>
+    <button class="stab" onclick="switchSec('tabfill134', this)">✏️ Điền câu</button>
+    <button class="stab" onclick="switchSec('taborder134', this)">🔀 Sắp xếp câu</button>
+    <button class="stab" onclick="switchSec('tabmcq134', this)">✅ Trắc nghiệm</button>
+    <button class="stab" onclick="switchSec('tabctx134', this)">🌐 Vận dụng</button>
+  </div>
+  <div id="tabsg134" class="ssec active">
+
+  <div class="card">
+    <div class="ctitle">语法 Adj/V + nhất — mức độ cao nhất, không gì hơn được</div>
+    <div class="csub">"nhất" đứng ngay sau tính từ hoặc động từ để diễn tả mức độ cao nhất, đứng đầu trong tất cả.</div>
+
+    <div class="gram-box">
+      <div class="struct">Adj + nhất <span class="zh">最 + Adj</span></div>
+      <div class="ex">Ở Việt Nam phở là món ăn <b>ngon nhất</b>.<span class="zh">在越南，河粉是最好吃的菜。</span></div>
+      <div class="ex">Cô ấy là người <b>đáng yêu nhất</b>.<span class="zh">她是最可愛的人。</span></div>
+      <div class="ex">Khi học tiếng Việt, phát âm là <b>khó nhất</b>.<span class="zh">學越南語時，發音是最難的。</span></div>
+    </div>
+
+    <div class="gram-box">
+      <div class="struct">V + (O) + nhất <span class="zh">最 + V（喜歡/討厭/怕）</span></div>
+      <div class="ex">Em <b>thích</b> đi du lịch <b>nhất</b>.<span class="zh">我最喜歡去旅遊。</span></div>
+      <div class="ex">Em ấy <b>sợ</b> chuột <b>nhất</b>.<span class="zh">他最怕老鼠。</span></div>
+    </div>
+  </div>
+
+  </div>
+  <div id="tabfill134" class="ssec">
+
+  <div class="card">
+    <div class="ctitle">✏️ 填空 Điền từ đúng vào chỗ trống</div>
+    <div class="csub">Chọn tính từ/động từ phù hợp rồi bấm vào chỗ trống. 选择合适的形容词/动词，点击对应空格。</div>
+    <div class="wbank" id="wb134"></div>
+    <div id="wb134-sents"></div>
+    <div class="sbar">
+      <button class="cbtn" onclick="checkWB('wb134')">Kiểm tra 检查</button>
+      <button class="rbtn" onclick="resetWB('wb134')">重做 Làm lại</button>
+    </div>
+  </div>
+
+  </div>
+  <div id="taborder134" class="ssec">
+
+  <div class="card">
+    <div class="ctitle">🔀 排序 Sắp xếp thành câu đúng</div>
+    <div class="csub">Bấm vào các từ theo đúng thứ tự. 按正确顺序点击词语。</div>
+    <div id="order134"></div>
+  </div>
+
+  </div>
+  <div id="tabmcq134" class="ssec">
+
+  <div class="card">
+    <div class="ctitle">✅ 情境选择 Trắc nghiệm tình huống</div>
+    <div class="sbar"><span class="snum" id="mcqs134">0 / 0</span><button class="rbtn" onclick="resetMCQ('mcq134',mcqData134,'mcqs134')">重做 Làm lại</button></div>
+    <div id="mcq134-quiz"></div>
+  </div>
+
+  </div>
+  <div id="tabctx134" class="ssec">
+
+  <div class="card">
+    <div class="ctitle">🌐 综合运用 Vận dụng đa ngữ cảnh</div>
+    <div class="csub">Không có đáp án duy nhất — hãy tự viết câu trả lời, sau đó bấm "Xem gợi ý" để đối chiếu. 没有唯一答案，请自己写答案，再查看参考。</div>
+
+    <div class="ctx-card">
+      <span class="ctx-tag">💬 HỘI THOẠI</span>
+      <div class="ctx-prompt">Bạn muốn hỏi bạn mình món ăn nào ngon nhất trong thực đơn. Hãy viết câu hỏi, dùng "nhất".
+      <span class="zh">你想问朋友菜单上哪道菜最好吃。请用"nhất"写一句问句。</span></div>
+      <textarea class="ctx-ta" placeholder="Viết câu hỏi của bạn..."></textarea>
+      <button class="ctx-toggle" onclick="toggleSample('s1-134')">💡 Xem gợi ý đáp án tham khảo</button>
+      <div class="ctx-sample" id="s1-134">Món nào ở đây <b>ngon nhất</b> vậy?<span class="zh">这里哪道菜最好吃呢？</span></div>
+    </div>
+
+    <div class="ctx-card">
+      <span class="ctx-tag">📱 NHẮN TIN</span>
+      <div class="chat-bubble">Bạn thích làm gì vào cuối tuần nhất?<span class="zh">你周末最喜欢做什么？</span></div>
+      <div class="ctx-prompt">Hãy trả lời điều bạn thích nhất, dùng "nhất".<span class="zh">请用"nhất"回答你最喜欢的事。</span></div>
+      <textarea class="ctx-ta" placeholder="Viết tin nhắn trả lời..."></textarea>
+      <button class="ctx-toggle" onclick="toggleSample('s2-134')">💡 Xem gợi ý đáp án tham khảo</button>
+      <div class="ctx-sample" id="s2-134">Mình <b>thích</b> ngủ nướng <b>nhất</b>.<span class="zh">我最喜欢睡懒觉。</span></div>
+    </div>
+
+    <div class="ctx-card">
+      <span class="ctx-tag">🖼️ MÔ TẢ TÌNH HUỐNG</span>
+      <div class="ctx-prompt">🏃 Tình huống: mô tả ai đó chạy nhanh nhất trong lớp. Viết 1 câu, dùng "nhanh nhất".
+      <span class="zh">情景：描述班上谁跑得最快。请用"nhanh nhất"写一句。</span></div>
+      <textarea class="ctx-ta" placeholder="Viết câu mô tả của bạn..."></textarea>
+      <button class="ctx-toggle" onclick="toggleSample('s3-134')">💡 Xem gợi ý đáp án tham khảo</button>
+      <div class="ctx-sample" id="s3-134">Trong lớp, Nam chạy <b>nhanh nhất</b>.<span class="zh">班上南跑得最快。</span></div>
+    </div>
+
+    <div class="ctx-card">
+      <span class="ctx-tag">📝 VIẾT ĐOẠN NGẮN</span>
+      <div class="ctx-prompt">Hãy viết đoạn 3-4 câu dùng "nhất" ít nhất 2 lần.
+      <span class="zh">请写3-4句话，至少使用两次"nhất"。</span></div>
+      <textarea class="ctx-ta" style="min-height:96px" placeholder="Viết đoạn văn của bạn..."></textarea>
+      <button class="ctx-toggle" onclick="toggleSample('s4-134')">💡 Xem gợi ý đáp án tham khảo</button>
+      <div class="ctx-sample" id="s4-134">Trong gia đình tôi, mẹ nấu ăn <b>ngon nhất</b>. Tôi <b>thích</b> món phở của mẹ <b>nhất</b>.
+      <span class="zh">在我家里，妈妈做菜最好吃。我最喜欢妈妈做的河粉。</span></div>
+    </div>
+    <div class="ctx-note">Đây chỉ là gợi ý — câu của bạn có thể khác mà vẫn đúng ngữ pháp. 这只是参考答案，你的句子只要语法正确即可。</div>
+  </div>
+
+  </div>
+</div>
+  </div>
+  <div id="ch135" class="chapter-sec">
+<div class="app" style="padding:0;max-width:none">
+  <div class="stabs">
+    <button class="stab active" onclick="switchSec('tabsg135', this)">📖 Công thức</button>
+    <button class="stab" onclick="switchSec('tabfill135', this)">✏️ Điền câu</button>
+    <button class="stab" onclick="switchSec('taborder135', this)">🔀 Sắp xếp câu</button>
+    <button class="stab" onclick="switchSec('tabmcq135', this)">✅ Trắc nghiệm</button>
+    <button class="stab" onclick="switchSec('tabctx135', this)">🌐 Vận dụng</button>
+  </div>
+  <div id="tabsg135" class="ssec active">
+
+  <div class="card">
+    <div class="ctitle">语法 Các cụm từ với "nhất" ngoài so sánh tuyệt đối</div>
+    <div class="csub">"Thứ nhất" là số thứ tự, "duy nhất" là chỉ có một, "nhất định" là khẳng định dứt khoát.</div>
+
+    <div class="gram-box">
+      <div class="struct">Thứ nhất — số thứ tự đầu tiên <span class="zh">第一</span></div>
+      <div class="ex">Ngày <b>thứ nhất</b> của chuyến đi rất vui.<span class="zh">旅行的第一天很開心。</span></div>
+    </div>
+
+    <div class="gram-box">
+      <div class="struct">Lần thứ nhất = lần đầu tiên <span class="zh">第一次</span></div>
+      <div class="ex">Đây là <b>lần thứ nhất</b> tôi đến Việt Nam.<span class="zh">這是我第一次來越南。</span></div>
+    </div>
+
+    <div class="gram-box">
+      <div class="struct">Duy nhất — chỉ có một, không có cái khác <span class="zh">唯一</span></div>
+      <div class="ex">Đây là cách <b>duy nhất</b> để học giỏi.<span class="zh">這是學好的唯一方法。</span></div>
+    </div>
+
+    <div class="gram-box">
+      <div class="struct">Nhất định — chắc chắn, khẳng định dứt khoát <span class="zh">一定</span></div>
+      <div class="ex">Ngày mai tôi <b>nhất định</b> sẽ đến đúng giờ.<span class="zh">明天我一定會準時到。</span></div>
+    </div>
+
+    <div class="card" style="background:var(--gp);box-shadow:none;margin-top:.3rem">
+      <div class="ctitle" style="font-size:13px">💡 Lưu ý</div>
+      <div class="csub" style="margin-bottom:0">
+        "giải nhất" (第一名) chỉ dùng "nhất" đơn, không dùng "thứ nhất" — ví dụ "Anh ấy chạy nhanh nhất nên được giải nhất."
+        <span class="zh">"giải nhất"（第一名）只用"nhất"单独使用，不用"thứ nhất"。</span>
+      </div>
+    </div>
+  </div>
+
+  </div>
+  <div id="tabfill135" class="ssec">
+
+  <div class="card">
+    <div class="ctitle">✏️ 填空 Điền từ đúng vào chỗ trống</div>
+    <div class="csub">Chọn cụm từ phù hợp rồi bấm vào chỗ trống. 选择合适的词组，点击对应空格。</div>
+    <div class="wbank" id="wb135"></div>
+    <div id="wb135-sents"></div>
+    <div class="sbar">
+      <button class="cbtn" onclick="checkWB('wb135')">Kiểm tra 检查</button>
+      <button class="rbtn" onclick="resetWB('wb135')">重做 Làm lại</button>
+    </div>
+  </div>
+
+  </div>
+  <div id="taborder135" class="ssec">
+
+  <div class="card">
+    <div class="ctitle">🔀 排序 Sắp xếp thành câu đúng</div>
+    <div class="csub">Bấm vào các từ theo đúng thứ tự. 按正确顺序点击词语。</div>
+    <div id="order135"></div>
+  </div>
+
+  </div>
+  <div id="tabmcq135" class="ssec">
+
+  <div class="card">
+    <div class="ctitle">✅ 情境选择 Trắc nghiệm tình huống</div>
+    <div class="sbar"><span class="snum" id="mcqs135">0 / 0</span><button class="rbtn" onclick="resetMCQ('mcq135',mcqData135,'mcqs135')">重做 Làm lại</button></div>
+    <div id="mcq135-quiz"></div>
+  </div>
+
+  </div>
+  <div id="tabctx135" class="ssec">
+
+  <div class="card">
+    <div class="ctitle">🌐 综合运用 Vận dụng đa ngữ cảnh</div>
+    <div class="csub">Không có đáp án duy nhất — hãy tự viết câu trả lời, sau đó bấm "Xem gợi ý" để đối chiếu. 没有唯一答案，请自己写答案，再查看参考。</div>
+
+    <div class="ctx-card">
+      <span class="ctx-tag">💬 HỘI THOẠI</span>
+      <div class="ctx-prompt">Bạn muốn kể đây là lần đầu tiên mình đến một nhà hàng nào đó. Hãy viết câu, dùng "lần thứ nhất".
+      <span class="zh">你想说这是自己第一次来某家餐厅。请用"lần thứ nhất"写一句。</span></div>
+      <textarea class="ctx-ta" placeholder="Viết câu của bạn..."></textarea>
+      <button class="ctx-toggle" onclick="toggleSample('s1-135')">💡 Xem gợi ý đáp án tham khảo</button>
+      <div class="ctx-sample" id="s1-135">Đây là <b>lần thứ nhất</b> tôi ăn ở nhà hàng này.<span class="zh">这是我第一次在这家餐厅吃饭。</span></div>
+    </div>
+
+    <div class="ctx-card">
+      <span class="ctx-tag">📱 NHẮN TIN</span>
+      <div class="chat-bubble">Nhớ đến đúng giờ nhé, đừng để mọi người đợi!<span class="zh">记得准时到喔，别让大家等！</span></div>
+      <div class="ctx-prompt">Hãy khẳng định chắc chắn sẽ đến đúng giờ, dùng "nhất định".<span class="zh">请用"nhất định"保证一定准时到。</span></div>
+      <textarea class="ctx-ta" placeholder="Viết tin nhắn trả lời..."></textarea>
+      <button class="ctx-toggle" onclick="toggleSample('s2-135')">💡 Xem gợi ý đáp án tham khảo</button>
+      <div class="ctx-sample" id="s2-135">Yên tâm đi, tôi <b>nhất định</b> sẽ đến đúng giờ.<span class="zh">放心吧，我一定会准时到。</span></div>
+    </div>
+
+    <div class="ctx-card">
+      <span class="ctx-tag">🖼️ MÔ TẢ TÌNH HUỐNG</span>
+      <div class="ctx-prompt">📚 Tình huống: mô tả cách duy nhất để học giỏi một môn học nào đó. Viết 1 câu, dùng "duy nhất".
+      <span class="zh">情景：描述学好某门科目的唯一方法。请用"duy nhất"写一句。</span></div>
+      <textarea class="ctx-ta" placeholder="Viết câu của bạn..."></textarea>
+      <button class="ctx-toggle" onclick="toggleSample('s3-135')">💡 Xem gợi ý đáp án tham khảo</button>
+      <div class="ctx-sample" id="s3-135">Luyện tập mỗi ngày là cách <b>duy nhất</b> để giỏi tiếng Việt.<span class="zh">每天练习是学好越南语的唯一方法。</span></div>
+    </div>
+
+    <div class="ctx-card">
+      <span class="ctx-tag">📝 VIẾT ĐOẠN NGẮN</span>
+      <div class="ctx-prompt">Hãy viết đoạn 3-4 câu dùng cả "thứ nhất/duy nhất/nhất định".
+      <span class="zh">请写3-4句话，同时使用"thứ nhất/duy nhất/nhất định"。</span></div>
+      <textarea class="ctx-ta" style="min-height:96px" placeholder="Viết đoạn văn của bạn..."></textarea>
+      <button class="ctx-toggle" onclick="toggleSample('s4-135')">💡 Xem gợi ý đáp án tham khảo</button>
+      <div class="ctx-sample" id="s4-135">Đây là <b>lần thứ nhất</b> tôi thi vào một công ty lớn. Chăm chỉ chuẩn bị là cách <b>duy nhất</b> để tự tin. Tôi <b>nhất định</b> sẽ cố gắng hết sức.
+      <span class="zh">这是我第一次应聘一家大公司。努力准备是自信的唯一方法。我一定会尽全力。</span></div>
+    </div>
+    <div class="ctx-note">Đây chỉ là gợi ý — câu của bạn có thể khác mà vẫn đúng ngữ pháp. 这只是参考答案，你的句子只要语法正确即可。</div>
+  </div>
+
+  </div>
+</div>
+  </div>
+  <div id="ch136" class="chapter-sec">
+<div class="app" style="padding:0;max-width:none">
+  <div class="stabs">
+    <button class="stab active" onclick="switchSec('tabsg136', this)">📖 Công thức</button>
+    <button class="stab" onclick="switchSec('tabfill136', this)">✏️ Điền câu</button>
+    <button class="stab" onclick="switchSec('taborder136', this)">🔀 Sắp xếp câu</button>
+    <button class="stab" onclick="switchSec('tabmcq136', this)">✅ Trắc nghiệm</button>
+    <button class="stab" onclick="switchSec('tabctx136', this)">🌐 Vận dụng</button>
+  </div>
+  <div id="tabsg136" class="ssec active">
+
+  <div class="card">
+    <div class="ctitle">语法 Diễn tả "bất kỳ cái nào cũng..." — không có ngoại lệ</div>
+    <div class="csub">Kết hợp N/lượng từ với "nào/gì/đâu" + "cũng" để diễn tả tất cả đều như nhau, không có ngoại lệ.</div>
+
+    <div class="gram-box">
+      <div class="struct">N/Lượng từ + nào + cũng + Adj/V <span class="zh">每個/任何 + N + 都 Adj/V</span></div>
+      <div class="ex">Quần áo của quán này cái <b>nào cũng</b> đẹp.<span class="zh">這家店的衣服每件都好看。</span></div>
+      <div class="ex">Tháng <b>nào</b> cô ấy <b>cũng</b> đi du lịch.<span class="zh">她每個月都去旅遊。</span></div>
+    </div>
+
+    <div class="gram-box">
+      <div class="struct">Món/Cái + gì + cũng + Adj/V <span class="zh">什麼 + N + 都 Adj/V</span></div>
+      <div class="ex">Món <b>gì</b> em <b>cũng</b> thích ăn.<span class="zh">什麼菜我都喜歡吃。</span></div>
+    </div>
+
+    <div class="gram-box">
+      <div class="struct">Đi/Ở + đâu + cũng + Adj/V <span class="zh">到哪裡/在哪裡 + 都 Adj/V</span></div>
+      <div class="ex">Đi <b>đâu cũng</b> được.<span class="zh">去哪裡都可以。</span></div>
+    </div>
+  </div>
+
+  </div>
+  <div id="tabfill136" class="ssec">
+
+  <div class="card">
+    <div class="ctitle">✏️ 填空 Điền từ đúng vào chỗ trống</div>
+    <div class="csub">Chọn "nào cũng", "gì cũng" hoặc "đâu cũng" rồi bấm vào chỗ trống. 选择正确的词，点击对应空格。</div>
+    <div class="wbank" id="wb136"></div>
+    <div id="wb136-sents"></div>
+    <div class="sbar">
+      <button class="cbtn" onclick="checkWB('wb136')">Kiểm tra 检查</button>
+      <button class="rbtn" onclick="resetWB('wb136')">重做 Làm lại</button>
+    </div>
+  </div>
+
+  </div>
+  <div id="taborder136" class="ssec">
+
+  <div class="card">
+    <div class="ctitle">🔀 排序 Sắp xếp thành câu đúng</div>
+    <div class="csub">Bấm vào các từ theo đúng thứ tự. 按正确顺序点击词语。</div>
+    <div id="order136"></div>
+  </div>
+
+  </div>
+  <div id="tabmcq136" class="ssec">
+
+  <div class="card">
+    <div class="ctitle">✅ 情境选择 Trắc nghiệm tình huống</div>
+    <div class="sbar"><span class="snum" id="mcqs136">0 / 0</span><button class="rbtn" onclick="resetMCQ('mcq136',mcqData136,'mcqs136')">重做 Làm lại</button></div>
+    <div id="mcq136-quiz"></div>
+  </div>
+
+  </div>
+  <div id="tabctx136" class="ssec">
+
+  <div class="card">
+    <div class="ctitle">🌐 综合运用 Vận dụng đa ngữ cảnh</div>
+    <div class="csub">Không có đáp án duy nhất — hãy tự viết câu trả lời, sau đó bấm "Xem gợi ý" để đối chiếu. 没有唯一答案，请自己写答案，再查看参考。</div>
+
+    <div class="ctx-card">
+      <span class="ctx-tag">💬 HỘI THOẠI</span>
+      <div class="ctx-prompt">Bạn được hỏi thích ăn món gì, và bạn trả lời món nào cũng được. Hãy viết câu, dùng "gì cũng".
+      <span class="zh">被问想吃什么菜，你回答什么都可以。请用"gì cũng"写一句。</span></div>
+      <textarea class="ctx-ta" placeholder="Viết câu trả lời của bạn..."></textarea>
+      <button class="ctx-toggle" onclick="toggleSample('s1-136')">💡 Xem gợi ý đáp án tham khảo</button>
+      <div class="ctx-sample" id="s1-136">Món <b>gì cũng</b> được, tùy bạn chọn.<span class="zh">吃什么都可以，你决定就好。</span></div>
+    </div>
+
+    <div class="ctx-card">
+      <span class="ctx-tag">📱 NHẮN TIN</span>
+      <div class="chat-bubble">Dạo này bạn có rảnh không?<span class="zh">你最近有空吗？</span></div>
+      <div class="ctx-prompt">Hãy nói mọi ngày đều bận, dùng "nào cũng".<span class="zh">请用"nào cũng"说每天都很忙。</span></div>
+      <textarea class="ctx-ta" placeholder="Viết tin nhắn trả lời..."></textarea>
+      <button class="ctx-toggle" onclick="toggleSample('s2-136')">💡 Xem gợi ý đáp án tham khảo</button>
+      <div class="ctx-sample" id="s2-136">Không, ngày <b>nào cũng</b> bận cả.<span class="zh">没有，每天都很忙。</span></div>
+    </div>
+
+    <div class="ctx-card">
+      <span class="ctx-tag">🖼️ MÔ TẢ TÌNH HUỐNG</span>
+      <div class="ctx-prompt">🍜 Tình huống: mô tả một quán ăn mà món nào cũng ngon. Viết 1 câu, dùng "nào cũng".
+      <span class="zh">情景：描述一家每道菜都好吃的餐厅。请用"nào cũng"写一句。</span></div>
+      <textarea class="ctx-ta" placeholder="Viết câu mô tả của bạn..."></textarea>
+      <button class="ctx-toggle" onclick="toggleSample('s3-136')">💡 Xem gợi ý đáp án tham khảo</button>
+      <div class="ctx-sample" id="s3-136">Quán này món <b>nào cũng</b> ngon hết.<span class="zh">这家店每道菜都很好吃。</span></div>
+    </div>
+
+    <div class="ctx-card">
+      <span class="ctx-tag">📝 VIẾT ĐOẠN NGẮN</span>
+      <div class="ctx-prompt">Hãy viết đoạn 3-4 câu dùng cả "nào cũng/gì cũng/đâu cũng".
+      <span class="zh">请写3-4句话，同时使用"nào cũng/gì cũng/đâu cũng"。</span></div>
+      <textarea class="ctx-ta" style="min-height:96px" placeholder="Viết đoạn văn của bạn..."></textarea>
+      <button class="ctx-toggle" onclick="toggleSample('s4-136')">💡 Xem gợi ý đáp án tham khảo</button>
+      <div class="ctx-sample" id="s4-136">Bạn tôi rất dễ tính. Món <b>gì cũng</b> ăn được, đi <b>đâu cũng</b> vui vẻ. Ngày <b>nào cũng</b> lạc quan.
+      <span class="zh">我朋友很随和。什么都能吃，去哪里都开心。每天都很乐观。</span></div>
+    </div>
+    <div class="ctx-note">Đây chỉ là gợi ý — câu của bạn có thể khác mà vẫn đúng ngữ pháp. 这只是参考答案，你的句子只要语法正确即可。</div>
+  </div>
+
+  </div>
+</div>
+  </div>
+  <div id="ch137" class="chapter-sec">
+<div class="app" style="padding:0;max-width:none">
+  <div class="stabs">
+    <button class="stab active" onclick="switchSec('tabsg137', this)">📖 Công thức</button>
+    <button class="stab" onclick="switchSec('tabfill137', this)">✏️ Điền câu</button>
+    <button class="stab" onclick="switchSec('taborder137', this)">🔀 Sắp xếp câu</button>
+    <button class="stab" onclick="switchSec('tabmcq137', this)">✅ Trắc nghiệm</button>
+    <button class="stab" onclick="switchSec('tabctx137', this)">🌐 Vận dụng</button>
+  </div>
+  <div id="tabsg137" class="ssec active">
+
+  <div class="card">
+    <div class="ctitle">语法 3 điểm ngắn thường gặp trong hội thoại</div>
+    <div class="csub">"ngại" diễn tả sự e ngại, "càng...càng..." diễn tả tỉ lệ thuận, "rủ" là mời/rủ ai đó cùng làm gì.</div>
+
+    <div class="gram-box">
+      <div class="struct">Ngại + V — e ngại, không thích làm gì <span class="zh">懶得/不好意思 + V</span></div>
+      <div class="ex">Em thường <b>ngại</b> đi ăn sáng.<span class="zh">我常常懶得去吃早餐。</span></div>
+      <div class="ex">Em <b>ngại</b> xếp hàng lắm.<span class="zh">我很不喜歡排隊。</span></div>
+    </div>
+
+    <div class="gram-box">
+      <div class="struct">Càng + Adj1/V + càng + Adj2 — càng...thì càng... <span class="zh">越...越...</span></div>
+      <div class="ex"><b>Càng</b> nhanh <b>càng</b> tốt.<span class="zh">越快越好。</span></div>
+      <div class="ex"><b>Càng</b> học <b>càng</b> khó.<span class="zh">越學越難。</span></div>
+      <div class="ex"><b>Càng</b> đông <b>càng</b> vui.<span class="zh">人越多越開心。</span></div>
+    </div>
+
+    <div class="gram-box">
+      <div class="struct">Rủ — mời/rủ ai đó cùng làm gì <span class="zh">邀請/叫（一起做某事）</span></div>
+      <div class="ex">Chị <b>rủ</b> thêm bạn chị đi nữa được không?<span class="zh">我可以再多邀幾個朋友一起去嗎？</span></div>
+      <div class="ex">Thế em có <b>rủ</b> bạn em đi cùng không?<span class="zh">那你有邀朋友一起去嗎？</span></div>
+    </div>
+  </div>
+
+  </div>
+  <div id="tabfill137" class="ssec">
+
+  <div class="card">
+    <div class="ctitle">✏️ 填空 Điền từ đúng vào chỗ trống</div>
+    <div class="csub">Chọn cụm từ phù hợp rồi bấm vào chỗ trống. 选择合适的词组，点击对应空格。</div>
+    <div class="wbank" id="wb137"></div>
+    <div id="wb137-sents"></div>
+    <div class="sbar">
+      <button class="cbtn" onclick="checkWB('wb137')">Kiểm tra 检查</button>
+      <button class="rbtn" onclick="resetWB('wb137')">重做 Làm lại</button>
+    </div>
+  </div>
+
+  </div>
+  <div id="taborder137" class="ssec">
+
+  <div class="card">
+    <div class="ctitle">🔀 排序 Sắp xếp thành câu đúng</div>
+    <div class="csub">Bấm vào các từ theo đúng thứ tự. 按正确顺序点击词语。</div>
+    <div id="order137"></div>
+  </div>
+
+  </div>
+  <div id="tabmcq137" class="ssec">
+
+  <div class="card">
+    <div class="ctitle">✅ 情境选择 Trắc nghiệm tình huống</div>
+    <div class="sbar"><span class="snum" id="mcqs137">0 / 0</span><button class="rbtn" onclick="resetMCQ('mcq137',mcqData137,'mcqs137')">重做 Làm lại</button></div>
+    <div id="mcq137-quiz"></div>
+  </div>
+
+  </div>
+  <div id="tabctx137" class="ssec">
+
+  <div class="card">
+    <div class="ctitle">🌐 综合运用 Vận dụng đa ngữ cảnh</div>
+    <div class="csub">Không có đáp án duy nhất — hãy tự viết câu trả lời, sau đó bấm "Xem gợi ý" để đối chiếu. 没有唯一答案，请自己写答案，再查看参考。</div>
+
+    <div class="ctx-card">
+      <span class="ctx-tag">💬 HỘI THOẠI</span>
+      <div class="ctx-prompt">Bạn muốn rủ bạn mình đi ăn cùng cuối tuần này. Hãy viết câu, dùng "rủ".
+      <span class="zh">你想邀朋友这个周末一起去吃饭。请用"rủ"写一句。</span></div>
+      <textarea class="ctx-ta" placeholder="Viết câu của bạn..."></textarea>
+      <button class="ctx-toggle" onclick="toggleSample('s1-137')">💡 Xem gợi ý đáp án tham khảo</button>
+      <div class="ctx-sample" id="s1-137">Cuối tuần này mình <b>rủ</b> bạn đi ăn nhé!<span class="zh">这个周末我邀你一起去吃饭吧！</span></div>
+    </div>
+
+    <div class="ctx-card">
+      <span class="ctx-tag">📱 NHẮN TIN</span>
+      <div class="chat-bubble">Sao dạo này bạn không đi tập gym vậy?<span class="zh">你最近怎么没去健身呢？</span></div>
+      <div class="ctx-prompt">Hãy nói mình ngại đi tập, dùng "ngại".<span class="zh">请用"ngại"说自己懒得去运动。</span></div>
+      <textarea class="ctx-ta" placeholder="Viết tin nhắn trả lời..."></textarea>
+      <button class="ctx-toggle" onclick="toggleSample('s2-137')">💡 Xem gợi ý đáp án tham khảo</button>
+      <div class="ctx-sample" id="s2-137">Mình <b>ngại</b> đi tập lắm, ở nhà thoải mái hơn.<span class="zh">我懒得去运动，在家比较舒服。</span></div>
+    </div>
+
+    <div class="ctx-card">
+      <span class="ctx-tag">🖼️ MÔ TẢ TÌNH HUỐNG</span>
+      <div class="ctx-prompt">💰 Tình huống: dùng "càng...càng..." để diễn tả xu hướng giá cả tăng theo chất lượng. Viết 1 câu.
+      <span class="zh">情景：用"càng...càng..."描述价格随品质上涨的趋势。请写一句。</span></div>
+      <textarea class="ctx-ta" placeholder="Viết câu của bạn..."></textarea>
+      <button class="ctx-toggle" onclick="toggleSample('s3-137')">💡 Xem gợi ý đáp án tham khảo</button>
+      <div class="ctx-sample" id="s3-137"><b>Càng</b> chất lượng tốt thì giá <b>càng</b> cao.<span class="zh">质量越好，价格就越贵。</span></div>
+    </div>
+
+    <div class="ctx-card">
+      <span class="ctx-tag">📝 VIẾT ĐOẠN NGẮN</span>
+      <div class="ctx-prompt">Hãy viết đoạn 3-4 câu dùng cả 3 điểm (ngại/càng.../rủ).
+      <span class="zh">请写3-4句话，同时使用三个语法点（ngại/càng.../rủ）。</span></div>
+      <textarea class="ctx-ta" style="min-height:96px" placeholder="Viết đoạn văn của bạn..."></textarea>
+      <button class="ctx-toggle" onclick="toggleSample('s4-137')">💡 Xem gợi ý đáp án tham khảo</button>
+      <div class="ctx-sample" id="s4-137">Cuối tuần này tôi <b>rủ</b> bạn đi ăn bún chả. Quán đó lúc nào cũng đông, tôi hơi <b>ngại</b> xếp hàng. Nhưng <b>càng</b> đông <b>càng</b> chứng tỏ quán ngon, nên vẫn đáng đi.
+      <span class="zh">这个周末我邀朋友去吃烤肉米粉。那家店总是很多人，我有点懒得排队。但是人越多就越证明这家店好吃，所以还是值得去。</span></div>
+    </div>
+    <div class="ctx-note">Đây chỉ là gợi ý — câu của bạn có thể khác mà vẫn đúng ngữ pháp. 这只是参考答案，你的句子只要语法正确即可。</div>
+  </div>
+
+  </div>
+</div>
+  </div>
+  </div>
+</div>
+
+<div class="page-footer">Tiếng Trung Ms Chan · Tài liệu luyện tập offline</div>
+<style>
+.lesson-wrap{display:flex;gap:22px;max-width:1120px;margin:0 auto;padding:20px 16px 60px;align-items:flex-start}
+.lesson-content{flex:1;min-width:0}
+.lesson-nav{flex:0 0 230px;position:sticky;top:20px;display:flex;flex-direction:column;gap:8px}
+.lesson-nav-title{font-size:12.5px;font-weight:700;color:var(--gmu);text-transform:uppercase;letter-spacing:.03em;margin-bottom:2px;padding-left:2px}
+.navbtn{padding:12px 14px;border:1.5px solid var(--gd);border-radius:12px;background:#fff;color:var(--gd);font-size:13.5px;font-weight:600;cursor:pointer;text-align:left;transition:all .15s}
+.navbtn:hover{background:var(--gp)}
+.navbtn.active{background:var(--gd);color:#fff;box-shadow:0 2px 8px rgba(46,125,50,.25)}
+.navzh{display:block;font-size:11px;font-weight:400;opacity:.75;margin-top:2px}
+.chapter-sec{display:none}
+.chapter-sec.active{display:block}
+@media (max-width: 760px){
+  .lesson-wrap{flex-direction:column}
+  .lesson-nav{flex-direction:row;flex-wrap:wrap;position:static;flex:none;width:100%}
+  .navbtn{flex:1 1 140px;text-align:center}
+}
+</style>
+<script>
+
+// ===== Hiệu ứng phản hồi (mượn từ chan-review-games) =====
+let __audioCtx = null;
+function getAudioCtx(){
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return null;
+  if (!__audioCtx) __audioCtx = new AC();
+  if (__audioCtx.state === 'suspended') __audioCtx.resume();
+  return __audioCtx;
+}
+function beep(freq, duration, type, delay, gainVal) {
+  const ctx = getAudioCtx();
+  if (!ctx) return;
+  const t0 = ctx.currentTime + (delay || 0);
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.type = type || 'sine';
+  osc.frequency.setValueAtTime(freq, t0);
+  gain.gain.setValueAtTime(0, t0);
+  gain.gain.linearRampToValueAtTime(gainVal || 0.2, t0 + 0.02);
+  gain.gain.exponentialRampToValueAtTime(0.001, t0 + duration);
+  osc.connect(gain); gain.connect(ctx.destination);
+  osc.start(t0); osc.stop(t0 + duration + 0.02);
+}
+function playCorrectSound() { beep(880, 0.16, 'sine', 0, 0.25); }
+function playWrongSound() { beep(180, 0.28, 'square', 0, 0.22); }
+function playCelebrationSound() {
+  beep(523.25, 0.14, 'sine', 0, 0.22);
+  beep(659.25, 0.14, 'sine', 0.14, 0.22);
+  beep(783.99, 0.14, 'sine', 0.28, 0.22);
+  beep(1046.5, 0.22, 'sine', 0.42, 0.24);
+}
+function showFx(emoji) {
+  const layer = document.getElementById('fxLayer');
+  if (!layer) return;
+  const el = document.createElement('div');
+  el.className = 'fx-pop';
+  el.textContent = emoji;
+  el.style.left = (35 + Math.random() * 30) + '%';
+  el.style.top = (38 + Math.random() * 10) + '%';
+  layer.appendChild(el);
+  setTimeout(() => { if (el.parentNode) el.parentNode.removeChild(el); }, 900);
+}
+function giveFeedbackFx(isCorrect, targetEl) {
+  if (isCorrect) {
+    playCorrectSound();
+    showFx('🎉');
+    if (targetEl) { targetEl.classList.remove('fx-wrong-shake'); targetEl.classList.add('fx-correct-pulse'); setTimeout(() => targetEl.classList.remove('fx-correct-pulse'), 450); }
+  } else {
+    playWrongSound();
+    showFx('❌');
+    if (targetEl) { targetEl.classList.remove('fx-correct-pulse'); targetEl.classList.add('fx-wrong-shake'); setTimeout(() => targetEl.classList.remove('fx-wrong-shake'), 450); }
+  }
+}
+function celebrateConfetti() {
+  const layer = document.getElementById('fxLayer');
+  if (!layer) return;
+  const colors = ['#2e7d32', '#66bb6a', '#a5d6a7', '#00AAFF', '#FFC107', '#E91E63'];
+  for (let i = 0; i < 40; i++) {
+    const piece = document.createElement('div');
+    piece.className = 'confetti-piece';
+    piece.style.left = (Math.random() * 100) + '%';
+    piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+    piece.style.animationDelay = (Math.random() * 0.3) + 's';
+    layer.appendChild(piece);
+    setTimeout(() => { if (piece.parentNode) piece.parentNode.removeChild(piece); }, 2200);
+  }
+}
+let __lessonCelebrated = false;
+function checkLessonComplete(){
+  if (__lessonCelebrated) return;
+  const ids = Object.keys(MCQ_REGISTRY);
+  if (ids.length === 0) return;
+  const allDone = ids.every(id => {
+    const r = MCQ_REGISTRY[id];
+    return r.correct === r.data.length;
+  });
+  if (allDone) {
+    __lessonCelebrated = true;
+    celebrateConfetti();
+    playCelebrationSound();
+  }
+}
+
+function switchSec(id, el){
+  document.querySelectorAll('.stab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.ssec').forEach(s=>s.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById(id).classList.add('active');
+}
+
+function shuffleIdx(n){
+  const arr = Array.from({length:n}, (_,i)=>i);
+  for(let i=arr.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [arr[i],arr[j]] = [arr[j],arr[i]];
+  }
+  return arr;
+}
+
+// ===== Word-bank fill (buildWB / checkWB / resetWB) =====
+const WB_REGISTRY = {};
+function registerWB(id, words, sents, state){
+  WB_REGISTRY[id] = {words, sents, state};
+}
+function buildWB(id){
+  const {words, sents, state} = WB_REGISTRY[id];
+  state.sel=null;state.filled=Array(sents.length).fill(null);
+  const order=shuffleIdx(words.length);
+  document.getElementById(id).innerHTML=order.map(i=>'<span class="wtag" id="'+id+'t'+i+'" onclick="selWT(\''+id+'\','+i+')">'+words[i]+'</span>').join('');
+  document.getElementById(id+'-sents').innerHTML=sents.map((s,i)=>
+    '<div class="fill-row">'+(s.b?s.b+' ':'')+'<span class="slot empty" id="'+id+'s'+i+'" onclick="fillWB(\''+id+'\','+i+')"></span>'+(s.a?' '+s.a:'')+
+    '</div>'+(s.zh?'<div class="fill-zh">'+s.zh+'</div>':'')+(s.newvocab?'<div class="fill-newvocab">🆕 '+s.newvocab+'</div>':'')
+    ).join('');
+}
+function selWT(id, i){
+  const {state} = WB_REGISTRY[id];
+  if(document.getElementById(id+'t'+i).classList.contains('used')) return;
+  document.querySelectorAll('#'+id+' .wtag').forEach(t=>t.classList.remove('sel'));
+  state.sel=i;
+  document.getElementById(id+'t'+i).classList.add('sel');
+}
+function fillWB(id, si){
+  const {words, state} = WB_REGISTRY[id];
+  if(state.sel===null) return;
+  const wIdx = state.sel;
+  const slot = document.getElementById(id+'s'+si);
+  if(state.filled[si]!==null){
+    const prevW = state.filled[si];
+    document.getElementById(id+'t'+prevW).classList.remove('used');
+  }
+  state.filled[si]=wIdx;
+  slot.textContent = words[wIdx];
+  slot.classList.remove('empty','correct','wrong');
+  document.getElementById(id+'t'+wIdx).classList.add('used');
+  document.querySelectorAll('#'+id+' .wtag').forEach(t=>t.classList.remove('sel'));
+  state.sel=null;
+}
+function checkWB(id){
+  const {words, sents, state} = WB_REGISTRY[id];
+  let allCorrect = true;
+  sents.forEach((s,i)=>{
+    const slot=document.getElementById(id+'s'+i);
+    const wIdx=state.filled[i];
+    slot.classList.remove('correct','wrong');
+    if(wIdx===null){ slot.classList.add('empty'); allCorrect=false; return; }
+    if(words[wIdx]===s.ans) slot.classList.add('correct');
+    else { slot.classList.add('wrong'); allCorrect=false; }
+  });
+  giveFeedbackFx(allCorrect, document.getElementById(id+'-sents'));
+}
+function resetWB(id){ buildWB(id); }
+
+// ===== Sentence ordering (buildOrder) =====
+const ORDER_REGISTRY = {};
+const OPLACEHOLDER = '<span class="oplaceholder">👆 Bấm vào từ bên dưới để xếp thành câu...</span>';
+function buildOrder(id, data){
+  ORDER_REGISTRY[id]=data;
+  const html = data.map((item,qi)=>{
+    const order = shuffleIdx(item.words.length);
+    return '<div class="qblock">'+
+      '<div class="order-label">📝 Câu của bạn</div>'+
+      '<div class="orow oanswer" id="'+id+'-row'+qi+'" data-picked="[]">'+OPLACEHOLDER+'</div>'+
+      '<div class="order-label">🔤 Từ có sẵn — bấm để chọn</div>'+
+      '<div class="orow obank" id="'+id+'-bank'+qi+'">'+order.map(wi=>'<span class="ochip" id="'+id+'-'+qi+'-'+wi+'" onclick="pickOChip(\''+id+'\','+qi+','+wi+')">'+item.words[wi]+'</span>').join('')+'</div>'+
+      (item.newvocab?'<div class="order-newvocab">🆕 '+item.newvocab+'</div>':'')+
+      '<div class="oresult" id="'+id+'-res'+qi+'"></div>'+
+      '<button class="rbtn" style="margin-top:2px;font-size:12px;padding:5px 12px" onclick="resetOChip(\''+id+'\','+qi+')">🔁 Sắp lại</button>'+
+      '</div>';
+  }).join('');
+  document.getElementById(id).innerHTML = html;
+}
+function pickOChip(id, qi, wi){
+  const item = ORDER_REGISTRY[id][qi];
+  const chip = document.getElementById(id+'-'+qi+'-'+wi);
+  if(chip.classList.contains('used')) return;
+  chip.classList.add('used');
+  const row = document.getElementById(id+'-row'+qi);
+  const placeholder = row.querySelector('.oplaceholder');
+  if(placeholder) placeholder.remove();
+  row.classList.add('filled');
+  const picked = JSON.parse(row.dataset.picked);
+  picked.push(wi);
+  row.dataset.picked = JSON.stringify(picked);
+  const span = document.createElement('span');
+  span.className='ochip';
+  span.textContent = item.words[wi];
+  span.onclick = function(){ unpickOChip(id, qi, wi, span); };
+  row.appendChild(span);
+  if(picked.length===item.words.length){
+    const built = picked.map(i=>item.words[i]).join(' ').replace(/\s+([.,!?])/g,'$1');
+    const res = document.getElementById(id+'-res'+qi);
+    const isCorrect = built===item.ans;
+    if(isCorrect){ res.textContent='✓ Đúng rồi! 正確！'; res.className='oresult ok'; }
+    else { res.textContent='✗ Chưa đúng, thử lại nhé. 還不對，再試一次。'; res.className='oresult bad'; }
+    giveFeedbackFx(isCorrect, row);
+  }
+}
+function unpickOChip(id, qi, wi, span){
+  const item = ORDER_REGISTRY[id][qi];
+  const row = document.getElementById(id+'-row'+qi);
+  const picked = JSON.parse(row.dataset.picked).filter(x=>x!==wi);
+  row.dataset.picked = JSON.stringify(picked);
+  row.removeChild(span);
+  document.getElementById(id+'-'+qi+'-'+wi).classList.remove('used');
+  document.getElementById(id+'-res'+qi).textContent='';
+  if(picked.length===0){ row.classList.remove('filled'); row.innerHTML=OPLACEHOLDER; }
+}
+function resetOChip(id, qi){
+  const item = ORDER_REGISTRY[id][qi];
+  const row = document.getElementById(id+'-row'+qi);
+  row.dataset.picked='[]';
+  row.classList.remove('filled');
+  row.innerHTML=OPLACEHOLDER;
+  document.getElementById(id+'-res'+qi).textContent='';
+  item.words.forEach((w,wi)=>{
+    const el = document.getElementById(id+'-'+qi+'-'+wi);
+    if(el) el.classList.remove('used');
+  });
+}
+
+// ===== Multiple choice (buildMCQ / resetMCQ) =====
+const MCQ_REGISTRY = {};
+function buildMCQ(id, data, scoreId){
+  MCQ_REGISTRY[id] = {data, answered:Array(data.length).fill(false), correct:0, scoreId};
+  const html = data.map((q,qi)=>{
+    return '<div class="qblock">'+
+      '<div class="qtext">'+q.q+'</div>'+
+      q.opts.map((o,oi)=>'<button class="qopt" id="'+id+'-'+qi+'-'+oi+'" onclick="pickMCQ(\''+id+'\','+qi+','+oi+')">'+o+'</button>').join('')+
+      '<div class="qexp" id="'+id+'-exp'+qi+'" style="display:none">'+(q.exp||'')+'</div>'+
+      '</div>';
+  }).join('');
+  document.getElementById(id+'-quiz').innerHTML = html;
+  document.getElementById(scoreId).textContent = '0 / '+data.length;
+}
+function pickMCQ(id, qi, oi){
+  const reg = MCQ_REGISTRY[id];
+  if(reg.answered[qi]) return;
+  reg.answered[qi]=true;
+  const q = reg.data[qi];
+  q.opts.forEach((o,i)=>{
+    const btn=document.getElementById(id+'-'+qi+'-'+i);
+    btn.classList.remove('correct','wrong');
+    if(i===q.ans) btn.classList.add('correct');
+    else if(i===oi) btn.classList.add('wrong');
+  });
+  const isCorrect = oi===q.ans;
+  if(isCorrect) reg.correct++;
+  document.getElementById(id+'-exp'+qi).style.display='block';
+  document.getElementById(reg.scoreId).textContent = reg.correct+' / '+reg.data.length;
+  giveFeedbackFx(isCorrect, document.getElementById(id+'-'+qi+'-'+oi).closest('.qblock'));
+  checkLessonComplete();
+}
+function resetMCQ(id, data, scoreId){ buildMCQ(id, data, scoreId); }
+
+// ===== Matching / ghép nối (buildMatch / checkMatch) =====
+function buildMatch(id, left, right){
+  const html = left.map((l,li)=>{
+    const opts = right.map((r,ri)=>'<option value="'+ri+'">'+r+'</option>').join('');
+    return '<div class="match-row">'+
+      '<div class="match-left">'+l+'</div>'+
+      '<select class="match-sel" id="'+id+'-'+li+'"><option value="">— chọn —</option>'+opts+'</select>'+
+      '</div>';
+  }).join('');
+  document.getElementById(id).innerHTML = html;
+}
+function checkMatch(id, ansArr, right){
+  let allCorrect = true;
+  ansArr.forEach((correctIdx, li)=>{
+    const sel = document.getElementById(id+'-'+li);
+    sel.classList.remove('correct','wrong');
+    const chosen = parseInt(sel.value);
+    if(chosen===correctIdx) sel.classList.add('correct');
+    else { sel.classList.add('wrong'); allCorrect=false; }
+  });
+  giveFeedbackFx(allCorrect, document.getElementById(id));
+}
+
+// ===== Vận dụng sample toggle =====
+function toggleSample(id){
+  const el = document.getElementById(id);
+  el.classList.toggle('show');
+}
+
+
+function switchChapter(id, el){
+  document.querySelectorAll('.navbtn').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.chapter-sec').forEach(s=>s.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById(id).classList.add('active');
+}
+
+// ===== Điểm 1: Đặt (đa nghĩa) — Đặt bàn/Phòng/Vé/Cọc... =====
+
+const wb131Words = ["đặt bàn", "đặt vé", "đặt cọc", "đặt tên", "đặt đồ ăn", "đặt phòng"];
+const wb131Sents = [{"b": "Chúng tôi", "a": "cho tiệc sinh nhật của con gái.", "ans": "đặt bàn", "zh": "我们为女儿的生日派对订位。"}, {"b": "Tôi phải", "a": "tàu hoả trước một tuần vì gần Tết rất đông.", "ans": "đặt vé", "zh": "我得提前一周订火车票，因为快过年了人很多。", "newvocab": "tàu hoả = 火车"}, {"b": "Trước khi thuê nhà, tôi phải", "a": "một tháng tiền nhà.", "ans": "đặt cọc", "zh": "租房子之前，我得先付一个月的押金。"}, {"b": "Chúng tôi", "a": "con mèo là Miu.", "ans": "đặt tên", "zh": "我们给小猫取名叫Miu。"}, {"b": "Sáng nay công ty tôi vừa", "a": "cho cuộc họp.", "ans": "đặt đồ ăn", "zh": "今天早上我公司刚点了开会用的餐。"}, {"b": "Chị đã", "a": "khách sạn ở Đà Lạt chưa?", "ans": "đặt phòng", "zh": "你订大叻的酒店房间了吗？", "newvocab": "khách sạn = 酒店"}];
+let wb131State = {sel:null, filled:Array(6).fill(null)};
+registerWB('wb131', wb131Words, wb131Sents, wb131State);
+
+const order131Data = [{"words": ["Tôi", "cần", "đặt", "bàn", "cho", "tối nay", "."], "ans": "Tôi cần đặt bàn cho tối nay."}, {"words": ["Tôi", "vừa", "đặt", "vé", "xem phim", "."], "ans": "Tôi vừa đặt vé xem phim."}, {"words": ["Tôi", "phải", "đặt cọc", "hai tháng", "tiền nhà", "."], "ans": "Tôi phải đặt cọc hai tháng tiền nhà."}, {"words": ["Anh ấy", "đặt tên", "cửa hàng", "là", "Hoa Xuân", "."], "ans": "Anh ấy đặt tên cửa hàng là Hoa Xuân."}, {"words": ["Trời", "mưa to", "nên", "tôi", "đặt", "đồ ăn", "."], "ans": "Trời mưa to nên tôi đặt đồ ăn."}, {"words": ["Bạn", "tôi", "đặt phòng", "cho", "chuyến công tác", "."], "ans": "Bạn tôi đặt phòng cho chuyến công tác.", "newvocab": "chuyến công tác = 出差"}];
+
+const mcqData131 = [{"q": "Nhà hàng bạn muốn đến rất đông khách, nên bạn cần đặt bàn sớm. Câu nào đúng?<span class='zh'>你想去的餐厅客人很多，需要提早订位，哪句对？</span>", "opts": ["Nhà hàng này rất đông khách nên đặt cần bàn sớm.", "Đặt bàn nhà hàng này rất đông khách nên cần sớm.", "Nhà hàng này rất đông khách nên cần đặt bàn sớm.", "Nhà hàng này rất đông khách nên cần bàn đặt sớm."], "ans": 2, "exp": "\"đặt bàn\" đứng liền nhau."}, {"q": "Bạn muốn xem phim tối nay nên vừa mua vé trước qua ứng dụng. Câu nào đúng?<span class='zh'>今晚想看电影，刚在软件上先订了票，哪句对？</span>", "opts": ["Tôi vừa đặt vé xem phim cho tối nay.", "Tôi vừa vé đặt xem phim cho tối nay.", "Vừa tôi đặt vé xem phim cho tối nay.", "Tôi vừa đặt xem phim vé cho tối nay."], "ans": 0, "exp": "\"đặt vé\" đứng liền nhau."}, {"q": "Điền từ đúng: \"Chủ nhà yêu cầu khách thuê ___ hai tháng tiền nhà.\" (trả trước để giữ chỗ)<span class='zh'>房东要求租客先付两个月押金，选哪个？</span>", "opts": ["đặt bàn", "đặt tên", "đặt vé", "đặt cọc"], "ans": 3, "exp": "\"đặt cọc\" = trả trước để giữ chỗ."}, {"q": "Anh ấy mở cửa hàng hoa, muốn đặt tên cho cửa hàng là Hoa Xuân. Câu nào đúng?<span class='zh'>他开了花店，想给店取名叫Hoa Xuân，哪句对？</span>", "opts": ["Anh ấy tên đặt cửa hàng là Hoa Xuân.", "Anh ấy đặt tên cửa hàng là Hoa Xuân.", "Đặt anh ấy tên cửa hàng là Hoa Xuân.", "Anh ấy đặt cửa hàng tên là Hoa Xuân."], "ans": 1, "exp": "\"đặt tên\" đứng liền nhau."}, {"q": "Điền từ đúng: \"Bạn tôi đã ___ cho chuyến công tác tuần sau.\" (đã book phòng khách sạn)<span class='zh'>我朋友已经订好下周出差的酒店，选哪个？</span>", "opts": ["đặt bàn", "đặt cọc", "đặt phòng", "đặt tên"], "ans": 2, "exp": "\"đặt phòng\" đi với chuyến công tác."}, {"q": "Câu nào SAI ngữ pháp?<span class='zh'>哪句语法错误？</span>", "opts": ["Nhà hàng này rất đông khách nên đặt cần bàn sớm.", "Nhà hàng này rất đông khách nên cần đặt bàn sớm.", "Anh ấy đặt tên cửa hàng là Hoa Xuân.", "Bạn tôi đã đặt phòng cho chuyến công tác tuần sau."], "ans": 0, "exp": "\"đặt\" phải đứng liền trước \"bàn\", không tách rời bởi \"cần\"."}];
+
+buildWB('wb131');
+buildOrder('order131', order131Data);
+buildMCQ('mcq131', mcqData131, 'mcqs131');
+
+// ===== Điểm 2: V + trước / V + sau =====
+
+const wb132Words = ["trước", "sau", "trước", "sau", "trước", "sau"];
+const wb132Sents = [{"b": "Anh gửi email cho khách hàng", "a": ", gọi điện thoại sau.", "ans": "trước", "zh": "你先发邮件给客户，然后再打电话。"}, {"b": "Chúng ta chụp ảnh ở đây trước, đi ăn trưa", "a": ".", "ans": "sau", "zh": "我们先在这里拍照，然后再去吃午饭。"}, {"b": "Em học từ vựng", "a": "rồi mới làm bài tập.", "ans": "trước", "zh": "你先学生词，然后再做作业。"}, {"b": "Bác sĩ khám bệnh trước, kê đơn thuốc", "a": ".", "ans": "sau", "zh": "医生先看病，然后再开药。", "newvocab": "khám bệnh = 看病，kê đơn thuốc = 开药"}, {"b": "Chị thử áo", "a": "rồi hãy quyết định mua.", "ans": "trước", "zh": "你先试穿衣服，再决定要不要买。"}, {"b": "Chúng tôi nhận phòng trước, đi chơi biển", "a": ".", "ans": "sau", "zh": "我们先办理入住，然后再去海边玩。"}];
+let wb132State = {sel:null, filled:Array(6).fill(null)};
+registerWB('wb132', wb132Words, wb132Sents, wb132State);
+
+const order132Data = [{"words": ["Anh", "gửi email", "trước", ",", "gọi điện", "sau", "."], "ans": "Anh gửi email trước, gọi điện sau."}, {"words": ["Hành khách", "kiểm tra", "hộ chiếu", "trước", "."], "ans": "Hành khách kiểm tra hộ chiếu trước.", "newvocab": "hành khách = 乘客，hộ chiếu = 護照"}, {"words": ["Con", "làm", "bài tập", "trước", ",", "chơi", "sau", "."], "ans": "Con làm bài tập trước, chơi sau."}, {"words": ["Chúng ta", "đặt", "vé", "trước", "nhé", "."], "ans": "Chúng ta đặt vé trước nhé."}, {"words": ["Anh", "rửa tay", "trước", "khi", "ăn cơm", "."], "ans": "Anh rửa tay trước khi ăn cơm."}, {"words": ["Tôi", "gọi", "cho chị", "sau khi", "họp", "."], "ans": "Tôi gọi cho chị sau khi họp."}];
+
+const mcqData132 = [{"q": "Trước khi đi ngủ, bạn có thói quen đọc sách một chút. Câu nào đúng?<span class='zh'>睡觉前有先看点书的习惯，哪句对？</span>", "opts": ["Trước khi đi ngủ, tôi thường trước đọc sách.", "Đọc sách trước tôi thường trước khi đi ngủ.", "Trước khi đi ngủ, tôi thường đọc sách trước.", "Trước khi đi ngủ, đọc sách tôi thường trước."], "ans": 2, "exp": "\"trước\" đứng sau động từ \"đọc sách\"."}, {"q": "Ở sân bay, hành khách cần kiểm tra hộ chiếu rồi mới làm thủ tục khác. Câu nào đúng?<span class='zh'>在机场，乘客需要先检查护照才能办理其他手续，哪句对？<br>🆕 sân bay = 机场，hành khách = 乘客，hộ chiếu = 护照</span>", "opts": ["Ở sân bay, hành khách phải kiểm tra hộ chiếu trước.", "Ở sân bay, hành khách phải trước kiểm tra hộ chiếu.", "Trước ở sân bay, hành khách phải kiểm tra hộ chiếu.", "Ở sân bay, hành khách kiểm tra trước phải hộ chiếu."], "ans": 0, "exp": "\"trước\" đứng sau động từ \"kiểm tra hộ chiếu\"."}, {"q": "Điền từ đúng: \"Chúng ta đặt vé ___, chọn khách sạn sau.\" (làm việc này đầu tiên)<span class='zh'>我们先订票，之后再选酒店，选哪个？</span>", "opts": ["sau", "rồi", "đã", "trước"], "ans": 3, "exp": "\"trước\" = làm đầu tiên."}, {"q": "Bạn nhắc con làm bài tập rồi mới được chơi game. Câu nào đúng?<span class='zh'>提醒孩子先做作业才能玩游戏，哪句对？</span>", "opts": ["Con làm bài tập sau đi, chơi game trước.", "Con làm bài tập trước đi, chơi game sau.", "Trước con làm bài tập đi, sau chơi game.", "Con chơi game trước đi, làm bài tập sau."], "ans": 1, "exp": "\"làm bài tập trước\" rồi mới \"chơi game sau\"."}, {"q": "Điền từ đúng: \"Tôi sẽ gọi cho chị ___ khi họp xong.\" (sau khi hoàn thành việc kia)<span class='zh'>开完会后我会打给你，选哪个？</span>", "opts": ["trước", "rồi", "sau", "đã"], "ans": 2, "exp": "\"sau khi\" chỉ việc xảy ra sau."}, {"q": "Câu nào SAI ngữ pháp?<span class='zh'>哪句语法错误？</span>", "opts": ["Trước khi đi ngủ, tôi thường trước đọc sách.", "Trước khi đi ngủ, tôi thường đọc sách trước.", "Anh rửa tay trước khi ăn cơm.", "Con làm bài tập trước đi, chơi game sau."], "ans": 0, "exp": "\"trước\" phải đứng SAU động từ \"đọc sách\", không đứng trước."}];
+
+buildWB('wb132');
+buildOrder('order132', order132Data);
+buildMCQ('mcq132', mcqData132, 'mcqs132');
+
+// ===== Điểm 3: Xin + V / Xin + (ai) + N =====
+
+const wb133Words = ["xin phép", "xin lỗi", "xin thêm", "xin chữ ký", "xin số điện thoại", "xin visa"];
+const wb133Sents = [{"b": "Em bị ốm nên", "a": "nghỉ làm hôm nay.", "ans": "xin phép", "zh": "我生病了，所以请假不上班。"}, {"b": "Tôi", "a": "vì đã đến muộn 10 phút.", "ans": "xin lỗi", "zh": "我为迟到10分钟而道歉。"}, {"b": "Cho tôi", "a": "một cốc nước lọc nữa.", "ans": "xin thêm", "zh": "请再给我一杯白开水。"}, {"b": "Em muốn", "a": "của thầy vào đơn này.", "ans": "xin chữ ký", "zh": "我想请老师在这份申请书上签名。", "newvocab": "chữ ký = 签名"}, {"b": "Anh có thể cho tôi", "a": "được không?", "ans": "xin số điện thoại", "zh": "你可以给我你的电话号码吗？"}, {"b": "Tôi đến đại sứ quán để", "a": ".", "ans": "xin visa", "zh": "我去大使馆申请签证。", "newvocab": "đại sứ quán = 大使馆"}];
+let wb133State = {sel:null, filled:Array(6).fill(null)};
+registerWB('wb133', wb133Words, wb133Sents, wb133State);
+
+const order133Data = [{"words": ["Xin", "chào", "các", "anh", "chị", "!"], "ans": "Xin chào các anh chị!"}, {"words": ["Em", "xin phép", "hỏi", "cô", "một câu", "."], "ans": "Em xin phép hỏi cô một câu."}, {"words": ["Cậu bé", "xin", "bố", "xe đạp", "mới", "."], "ans": "Cậu bé xin bố xe đạp mới.", "newvocab": "xe đạp = 腳踏車"}, {"words": ["Chúng tôi", "xin", "việc", "ở", "công ty này", "."], "ans": "Chúng tôi xin việc ở công ty này."}, {"words": ["Cho", "tôi", "xin", "một", "tờ giấy", "."], "ans": "Cho tôi xin một tờ giấy.", "newvocab": "tờ giấy = 紙"}, {"words": ["Anh", "ấy", "xin", "nghỉ", "một tuần", "."], "ans": "Anh ấy xin nghỉ một tuần."}];
+
+const mcqData133 = [{"q": "Bạn bắt đầu bài phát biểu trước mọi người một cách lịch sự. Câu nào đúng?<span class='zh'>礼貌地开始向大家致词，哪句对？</span>", "opts": ["Chào xin các anh chị!", "Các anh chị xin chào!", "Xin chào các anh chị!", "Xin các anh chị chào!"], "ans": 2, "exp": "\"Xin chào\" đứng liền nhau."}, {"q": "Bạn muốn hỏi cô giáo một câu, xin phép trước một cách lịch sự. Câu nào đúng?<span class='zh'>想问老师一个问题，先礼貌地请求，哪句对？</span>", "opts": ["Em xin phép hỏi cô một câu được không?", "Em phép xin hỏi cô một câu được không?", "Xin em phép hỏi cô một câu được không?", "Em hỏi cô một câu xin phép được không?"], "ans": 0, "exp": "\"xin phép\" đứng liền nhau, trước động từ \"hỏi\"."}, {"q": "Điền từ đúng: \"Cậu bé ___ bố một chiếc xe đạp mới.\" (yêu cầu bố mua cho)<span class='zh'>小男孩跟爸爸要一辆新自行车，选哪个？</span>", "opts": ["cho", "hỏi", "muốn", "xin"], "ans": 3, "exp": "\"xin\" = yêu cầu từ ai đó."}, {"q": "Bạn đến công ty để nộp hồ sơ tìm việc làm. Câu nào đúng?<span class='zh'>去公司提交找工作的资料，哪句对？</span>", "opts": ["Chúng tôi đến công ty để việc làm xin.", "Chúng tôi đến công ty để xin việc làm.", "Xin chúng tôi đến công ty để việc làm.", "Chúng tôi đến để xin công ty việc làm."], "ans": 1, "exp": "\"xin việc làm\" đứng liền nhau."}, {"q": "Điền từ đúng: \"Anh ấy ___ một tuần để về quê.\" (xin phép công ty không đi làm)<span class='zh'>他请一周假回老家，选哪个？</span>", "opts": ["xin việc", "xin lỗi", "xin nghỉ", "xin phép"], "ans": 2, "exp": "\"xin nghỉ\" = xin phép không đi làm."}, {"q": "Câu nào SAI ngữ pháp?<span class='zh'>哪句语法错误？</span>", "opts": ["Chào xin các anh chị!", "Xin chào các anh chị!", "Cậu bé xin bố một chiếc xe đạp mới.", "Chúng tôi đến công ty để xin việc làm."], "ans": 0, "exp": "\"Xin\" phải đứng TRƯỚC \"chào\", không đứng sau."}];
+
+buildWB('wb133');
+buildOrder('order133', order133Data);
+buildMCQ('mcq133', mcqData133, 'mcqs133');
+
+// ===== Điểm 4: Adj/V + nhất — So sánh tuyệt đối =====
+
+const wb134Words = ["cao", "bận", "thích", "sợ", "đẹp", "giỏi"];
+const wb134Sents = [{"b": "Trong nhà tôi, bố tôi", "a": "nhất.", "ans": "cao", "zh": "在我家里，我爸爸最高。"}, {"b": "Thứ hai là ngày tôi", "a": "nhất trong tuần.", "ans": "bận", "zh": "星期一是我一周中最忙的一天。"}, {"b": "Trong các món ăn Việt Nam, tôi", "a": "phở nhất.", "ans": "thích", "zh": "在越南菜里，我最喜欢河粉。"}, {"b": "Em gái tôi", "a": "con gián nhất.", "ans": "sợ", "zh": "我妹妹最怕蟑螂。", "newvocab": "con gián = 蟑螂"}, {"b": "Cô ấy là người", "a": "nhất trong lớp.", "ans": "đẹp", "zh": "她是班上最漂亮的人。"}, {"b": "Anh ấy học tiếng Việt", "a": "nhất trong nhóm.", "ans": "giỏi", "zh": "他在小组里越南语学得最好。"}];
+let wb134State = {sel:null, filled:Array(6).fill(null)};
+registerWB('wb134', wb134Words, wb134Sents, wb134State);
+
+const order134Data = [{"words": ["Chị", "Lan", "chăm chỉ", "nhất", "công ty", "."], "ans": "Chị Lan chăm chỉ nhất công ty."}, {"words": ["Buổi sáng", ",", "đường", "này", "đông xe", "nhất", "."], "ans": "Buổi sáng, đường này đông xe nhất."}, {"words": ["Tôi", "sợ", "máy bay", "nhất", "."], "ans": "Tôi sợ máy bay nhất."}, {"words": ["Tôi", "nói", "tiếng Việt", "chậm", "nhất", "lớp", "."], "ans": "Tôi nói tiếng Việt chậm nhất lớp."}, {"words": ["Mùa", "hè", "là", "mùa", "tôi", "thích", "nhất", "."], "ans": "Mùa hè là mùa tôi thích nhất."}, {"words": ["Phòng", "này", "rộng", "nhất", "khách sạn", "."], "ans": "Phòng này rộng nhất khách sạn."}];
+
+const mcqData134 = [{"q": "Bạn muốn nói chị Lan là người chăm chỉ nhất trong công ty. Câu nào đúng?<span class='zh'>说兰姐是公司里最勤劳的人，哪句对？</span>", "opts": ["Trong công ty tôi, chị Lan nhất chăm chỉ.", "Nhất trong công ty tôi, chị Lan chăm chỉ.", "Trong công ty tôi, chị Lan chăm chỉ nhất.", "Trong công ty tôi, chăm chỉ nhất chị Lan."], "ans": 2, "exp": "\"nhất\" đứng sau tính từ \"chăm chỉ\"."}, {"q": "Bạn muốn nói con đường này đông xe hơn hẳn vào buổi sáng so với các thời điểm khác. Câu nào đúng?<span class='zh'>说这条路早上车最多，哪句对？</span>", "opts": ["Con đường này đông xe nhất vào buổi sáng.", "Con đường này đông nhất xe vào buổi sáng.", "Nhất con đường này đông xe vào buổi sáng.", "Con đường này xe đông nhất vào buổi sáng nhất."], "ans": 0, "exp": "\"nhất\" đứng sau tính từ \"đông\"."}, {"q": "Điền từ đúng: \"Tôi ___ đi máy bay nhất trong các phương tiện.\" (e sợ hơn tất cả)<span class='zh'>在所有交通工具里我最怕坐飞机，选哪个？</span>", "opts": ["thích", "chăm chỉ", "chậm", "sợ"], "ans": 3, "exp": "\"sợ\" phù hợp diễn tả nỗi sợ."}, {"q": "Bạn muốn nói mình nói tiếng Việt chậm nhất trong lớp. Câu nào đúng?<span class='zh'>说自己在班上说越南语最慢，哪句对？</span>", "opts": ["Trong lớp tiếng Việt, tôi nói nhất chậm.", "Trong lớp tiếng Việt, tôi nói chậm nhất.", "Nhất trong lớp tiếng Việt, tôi nói chậm.", "Trong lớp tiếng Việt, chậm nhất tôi nói."], "ans": 1, "exp": "\"nhất\" đứng sau tính từ \"chậm\"."}, {"q": "Điền từ đúng: \"Mùa hè là mùa tôi ___ nhất.\" (yêu thích hơn các mùa khác)<span class='zh'>夏天是我最喜欢的季节，选哪个？</span>", "opts": ["sợ", "chăm chỉ", "thích", "chậm"], "ans": 2, "exp": "\"thích\" phù hợp diễn tả sở thích."}, {"q": "Câu nào SAI ngữ pháp?<span class='zh'>哪句语法错误？</span>", "opts": ["Trong công ty tôi, chị Lan nhất chăm chỉ.", "Trong công ty tôi, chị Lan chăm chỉ nhất.", "Mùa hè là mùa tôi thích nhất.", "Căn phòng này rộng nhất trong khách sạn."], "ans": 0, "exp": "\"nhất\" phải đứng SAU tính từ \"chăm chỉ\", không đứng trước."}];
+
+buildWB('wb134');
+buildOrder('order134', order134Data);
+buildMCQ('mcq134', mcqData134, 'mcqs134');
+
+// ===== Điểm 5: Thứ nhất / Duy nhất / Nhất định =====
+
+const wb135Words = ["Ngày thứ nhất", "lần thứ nhất", "duy nhất", "nhất định", "duy nhất", "nhất định"];
+const wb135Sents = [{"b": "", "a": "đi làm, tôi rất hồi hộp.", "ans": "Ngày thứ nhất", "zh": "第一天上班，我很紧张。"}, {"b": "Đây là", "a": "tôi ăn món Việt Nam.", "ans": "lần thứ nhất", "zh": "这是我第一次吃越南菜。"}, {"b": "Luyện nói mỗi ngày là cách", "a": "để giỏi ngoại ngữ.", "ans": "duy nhất", "zh": "每天练习口说是学好外语的唯一方法。"}, {"b": "Tôi", "a": "phải hoàn thành báo cáo trước thứ Sáu.", "ans": "nhất định", "zh": "我一定要在星期五前完成报告。", "newvocab": "báo cáo = 报告"}, {"b": "Con đường này là con đường", "a": "về nhà tôi.", "ans": "duy nhất", "zh": "这条路是回我家唯一的路。"}, {"b": "Ngày mai dù trời mưa, tôi", "a": "sẽ đi làm đúng giờ.", "ans": "nhất định", "zh": "明天就算下雨，我也一定会准时上班。"}];
+let wb135State = {sel:null, filled:Array(6).fill(null)};
+registerWB('wb135', wb135Words, wb135Sents, wb135State);
+
+const order135Data = [{"words": ["Đây", "là", "lần", "thứ nhất", "cô ấy", "đi", "máy bay", "."], "ans": "Đây là lần thứ nhất cô ấy đi máy bay."}, {"words": ["Nói", "thật", "là", "cách", "duy nhất", "."], "ans": "Nói thật là cách duy nhất."}, {"words": ["Chúng tôi", "nhất định", "trả lời", "email", "."], "ans": "Chúng tôi nhất định trả lời email."}, {"words": ["Tuần", "thứ nhất", "làm việc", "rất", "vất vả", "."], "ans": "Tuần thứ nhất làm việc rất vất vả.", "newvocab": "vất vả = 辛苦"}, {"words": ["Chị", "ấy", "là", "bạn", "duy nhất", "của tôi", "."], "ans": "Chị ấy là bạn duy nhất của tôi."}, {"words": ["Tôi", "nhất định", "gọi điện", "cho mẹ", "."], "ans": "Tôi nhất định gọi điện cho mẹ."}];
+
+const mcqData135 = [{"q": "Bạn muốn nói đây là lần đầu tiên cô ấy đi máy bay. Câu nào đúng?<span class='zh'>说这是她第一次坐飞机，哪句对？</span>", "opts": ["Đây là thứ nhất lần cô ấy đi máy bay.", "Lần đây là thứ nhất cô ấy đi máy bay.", "Đây là lần thứ nhất cô ấy đi máy bay.", "Đây là lần cô ấy thứ nhất đi máy bay."], "ans": 2, "exp": "\"lần thứ nhất\" đứng liền nhau."}, {"q": "Bạn muốn nói nói thật là cách duy nhất để giữ được lòng tin của người khác. Câu nào đúng?<span class='zh'>说诚实是维持别人信任的唯一方法，哪句对？<br>🆕 lòng tin = 信任</span>", "opts": ["Nói thật là cách duy nhất để giữ lòng tin.", "Nói thật là duy nhất cách để giữ lòng tin.", "Duy nhất nói thật là cách để giữ lòng tin.", "Nói thật là cách để duy nhất giữ lòng tin."], "ans": 0, "exp": "\"duy nhất\" đứng sau danh từ \"cách\"."}, {"q": "Điền từ đúng: \"Chúng tôi ___ sẽ trả lời email trong hôm nay.\" (chắc chắn, dứt khoát)<span class='zh'>我们今天一定会回复邮件，选哪个？</span>", "opts": ["thứ nhất", "duy nhất", "lần thứ nhất", "nhất định"], "ans": 3, "exp": "\"nhất định\" khẳng định dứt khoát."}, {"q": "Bạn muốn kể tuần đầu tiên làm việc ở công ty mới rất vất vả. Câu nào đúng?<span class='zh'>说在新公司上班的第一周很辛苦，哪句对？</span>", "opts": ["Thứ nhất tuần làm việc tại công ty mới rất vất vả.", "Tuần thứ nhất làm việc tại công ty mới rất vất vả.", "Tuần làm việc thứ nhất tại công ty mới rất vất vả.", "Vất vả tuần thứ nhất làm việc tại công ty mới."], "ans": 1, "exp": "\"Tuần thứ nhất\" đứng đầu câu."}, {"q": "Điền từ đúng: \"Chị ấy là người bạn ___ hiểu tôi.\" (không có ai khác)<span class='zh'>她是唯一理解我的朋友，选哪个？</span>", "opts": ["thứ nhất", "nhất định", "duy nhất", "lần thứ nhất"], "ans": 2, "exp": "\"duy nhất\" = không có người nào khác."}, {"q": "Câu nào SAI ngữ pháp?<span class='zh'>哪句语法错误？</span>", "opts": ["Đây là thứ nhất lần cô ấy đi máy bay.", "Đây là lần thứ nhất cô ấy đi máy bay.", "Chúng tôi nhất định sẽ trả lời email trong hôm nay.", "Chị ấy là người bạn duy nhất hiểu tôi."], "ans": 0, "exp": "\"lần\" phải đứng TRƯỚC \"thứ nhất\", không đứng sau."}];
+
+buildWB('wb135');
+buildOrder('order135', order135Data);
+buildMCQ('mcq135', mcqData135, 'mcqs135');
+
+// ===== Điểm 6: N + nào/gì/đâu + cũng + Adj/V =====
+
+const wb136Words = ["nào cũng", "gì", "đâu cũng", "nào", "gì", "đâu cũng"];
+const wb136Sents = [{"b": "Sách trong thư viện này quyển", "a": "hay.", "ans": "nào cũng", "zh": "这家图书馆的书每本都好看。"}, {"b": "Phim", "a": "tôi cũng thích xem.", "ans": "gì", "zh": "什么电影我都喜欢看。"}, {"b": "Trời hay mưa nên tôi đi", "a": "mang theo ô.", "ans": "đâu cũng", "zh": "因为常下雨，所以我去哪里都带伞。"}, {"b": "Nhà", "a": "trong khu phố này cũng có sân vườn nhỏ.", "ans": "nào", "zh": "这个街区的每栋房子都有小院子。"}, {"b": "Món", "a": "ở quán này tôi cũng muốn thử.", "ans": "gì", "zh": "这家店的每道菜我都想试试。"}, {"b": "Cuối tuần tôi rảnh, đi", "a": "được.", "ans": "đâu cũng", "zh": "周末我有空，去哪里都可以。"}];
+let wb136State = {sel:null, filled:Array(6).fill(null)};
+registerWB('wb136', wb136Words, wb136Sents, wb136State);
+
+const order136Data = [{"words": ["Đồng nghiệp", "nào", "cũng", "thích", "cô ấy", "."], "ans": "Đồng nghiệp nào cũng thích cô ấy.", "newvocab": "đồng nghiệp = 同事"}, {"words": ["Trong", "tủ lạnh", ",", "món", "gì", "cũng", "có", "."], "ans": "Trong tủ lạnh, món gì cũng có.", "newvocab": "tủ lạnh = 冰箱"}, {"words": ["Học sinh", "nào", "cũng", "hiểu", "bài", "."], "ans": "Học sinh nào cũng hiểu bài."}, {"words": ["Anh", "ấy", "đi", "đâu", "cũng", "vui vẻ", "."], "ans": "Anh ấy đi đâu cũng vui vẻ."}, {"words": ["Cửa hàng", "này", "bán", "gì", "cũng", "rẻ", "."], "ans": "Cửa hàng này bán gì cũng rẻ."}, {"words": ["Mùa", "nào", "tôi", "cũng", "thấy", "dễ chịu", "."], "ans": "Mùa nào tôi cũng thấy dễ chịu."}];
+
+const mcqData136 = [{"q": "Bạn muốn nói mọi đồng nghiệp trong phòng mình đều thích cô ấy, không ai ngoại lệ. Câu nào đúng?<span class='zh'>说自己部门的每个同事都喜欢她，没有例外，哪句对？</span>", "opts": ["Đồng nghiệp nào trong phòng tôi thích cô ấy cũng.", "Nào đồng nghiệp trong phòng tôi cũng thích cô ấy.", "Đồng nghiệp nào trong phòng tôi cũng thích cô ấy.", "Đồng nghiệp trong phòng tôi cũng nào thích cô ấy."], "ans": 2, "exp": "\"nào cũng\" đứng liền nhau trước động từ \"thích\"."}, {"q": "Bạn muốn nói tủ lạnh nhà mình có đủ mọi loại đồ ăn. Câu nào đúng?<span class='zh'>说自己家冰箱里什么食物都有，哪句对？<br>🆕 tủ lạnh = 冰箱</span>", "opts": ["Trong tủ lạnh nhà tôi, món gì cũng có.", "Trong tủ lạnh nhà tôi, món gì có cũng.", "Gì trong tủ lạnh nhà tôi cũng có.", "Trong tủ lạnh nhà tôi, có cũng món gì."], "ans": 0, "exp": "\"gì cũng\" đứng liền nhau trước động từ \"có\"."}, {"q": "Điền từ đúng: \"Cô giáo nói chậm nên học sinh ___ hiểu.\" (mọi học sinh đều hiểu)<span class='zh'>老师说得慢，所以每个学生都听得懂，选哪个？</span>", "opts": ["gì cũng", "đâu cũng", "ai đó cũng", "nào cũng"], "ans": 3, "exp": "\"nào cũng\" đi với danh từ \"học sinh\"."}, {"q": "Bạn muốn nói dù anh ấy làm việc ở đâu cũng được mọi người quý mến. Câu nào đúng?<span class='zh'>说他不管在哪里工作都受大家喜爱，哪句对？</span>", "opts": ["Anh ấy làm việc ở đâu được cũng mọi người quý mến.", "Anh ấy làm việc ở đâu cũng được mọi người quý mến.", "Ở đâu anh ấy làm việc cũng được mọi người quý mến.", "Anh ấy làm việc cũng ở đâu được mọi người quý mến."], "ans": 1, "exp": "\"đâu cũng\" đứng liền nhau trước cụm động từ."}, {"q": "Điền từ đúng: \"Cửa hàng này bán đồ ___ rẻ.\" (mọi món hàng đều rẻ)<span class='zh'>这家店卖的东西什么都便宜，选哪个？</span>", "opts": ["nào cũng", "đâu cũng", "gì cũng", "ai cũng"], "ans": 2, "exp": "\"gì cũng\" đi với danh từ \"đồ\"."}, {"q": "Câu nào SAI ngữ pháp?<span class='zh'>哪句语法错误？</span>", "opts": ["Đồng nghiệp nào trong phòng tôi thích cô ấy cũng.", "Đồng nghiệp nào trong phòng tôi cũng thích cô ấy.", "Cửa hàng này bán đồ gì cũng rẻ.", "Trong tủ lạnh nhà tôi, món gì cũng có."], "ans": 0, "exp": "\"cũng\" phải đứng TRƯỚC động từ \"thích\", không đứng sau."}];
+
+buildWB('wb136');
+buildOrder('order136', order136Data);
+buildMCQ('mcq136', mcqData136, 'mcqs136');
+
+// ===== Điểm 7: Ngại + V / Càng...càng... / Rủ =====
+
+const wb137Words = ["ngại", "càng nói càng giỏi", "rủ", "ngại", "càng làm càng mệt", "rủ"];
+const wb137Sents = [{"b": "Tôi", "a": "phát biểu trước đám đông lắm.", "ans": "ngại", "zh": "我很不喜欢在人群面前发言。", "newvocab": "đám đông = 人群"}, {"b": "Học ngoại ngữ cũng vậy,", "a": ".", "ans": "càng nói càng giỏi", "zh": "学外语也是一样，越说越厉害。"}, {"b": "Chiều nay tôi", "a": "đồng nghiệp đi uống cà phê.", "ans": "rủ", "zh": "今天下午我邀同事一起去喝咖啡。"}, {"b": "Cô ấy", "a": "hỏi đường người lạ.", "ans": "ngại", "zh": "她不好意思问陌生人路。", "newvocab": "người lạ = 陌生人"}, {"b": "Việc nhà nhiều quá,", "a": ".", "ans": "càng làm càng mệt", "zh": "家务太多了，越做越累。", "newvocab": "việc nhà = 家务"}, {"b": "Cuối tuần này bạn có", "a": "ai đi xem phim không?", "ans": "rủ", "zh": "这个周末你有邀谁一起去看电影吗？"}];
+let wb137State = {sel:null, filled:Array(6).fill(null)};
+registerWB('wb137', wb137Words, wb137Sents, wb137State);
+
+const order137Data = [{"words": ["Nhiều", "người", "ngại", "đi", "khám bệnh", "."], "ans": "Nhiều người ngại đi khám bệnh.", "newvocab": "khám bệnh = 看病"}, {"words": ["Cuối năm", ",", "công việc", "càng", "nhiều", "."], "ans": "Cuối năm, công việc càng nhiều."}, {"words": ["Tôi", "rủ", "cả nhà", "đi", "ăn tối", "."], "ans": "Tôi rủ cả nhà đi ăn tối."}, {"words": ["Em", "tôi", "ngại", "nói chuyện", "với", "người lạ", "."], "ans": "Em tôi ngại nói chuyện với người lạ.", "newvocab": "người lạ = 陌生人"}, {"words": ["Trời", "càng", "lạnh", ",", "tôi", "càng", "thích", "ở nhà", "."], "ans": "Trời càng lạnh, tôi càng thích ở nhà."}, {"words": ["Anh", "ấy", "rủ", "tôi", "học", "tiếng Việt", "."], "ans": "Anh ấy rủ tôi học tiếng Việt."}];
+
+const mcqData137 = [{"q": "Bạn muốn nói nhiều người tránh đi khám bệnh vì lo tốn tiền. Câu nào đúng?<span class='zh'>说很多人因为怕花钱而不愿意去看病，哪句对？</span>", "opts": ["Nhiều người đi ngại khám bệnh vì sợ tốn tiền.", "Ngại nhiều người đi khám bệnh vì sợ tốn tiền.", "Nhiều người ngại đi khám bệnh vì sợ tốn tiền.", "Nhiều người đi khám bệnh ngại vì sợ tốn tiền."], "ans": 2, "exp": "\"ngại\" đứng trước động từ \"đi khám bệnh\"."}, {"q": "Bạn muốn nói càng gần cuối năm thì công việc càng nhiều lên. Câu nào đúng?<span class='zh'>说越接近年底工作就越多，哪句对？</span>", "opts": ["Càng về cuối năm, công việc càng nhiều.", "Về càng cuối năm, công việc càng nhiều.", "Càng nhiều công việc, càng về cuối năm.", "Công việc càng về cuối năm càng nhiều đấy."], "ans": 0, "exp": "\"Càng\" đứng ngay trước \"về cuối năm\"."}, {"q": "Điền từ đúng: \"Tôi ___ cả nhà đi ăn tối ở ngoài.\" (mời mọi người cùng đi)<span class='zh'>我邀全家人出去吃晚饭，选哪个？</span>", "opts": ["ngại", "càng", "đặt", "rủ"], "ans": 3, "exp": "\"rủ\" = mời ai đó cùng làm gì."}, {"q": "Bạn muốn nói em mình rất e ngại khi phải nói chuyện với người lạ. Câu nào đúng?<span class='zh'>说弟弟妹妹很不喜欢跟陌生人说话，哪句对？</span>", "opts": ["Em tôi nói ngại chuyện với người lạ.", "Em tôi ngại nói chuyện với người lạ.", "Ngại em tôi nói chuyện với người lạ.", "Em tôi nói chuyện ngại với người lạ."], "ans": 1, "exp": "\"ngại\" đứng trước động từ \"nói chuyện\"."}, {"q": "Điền từ đúng: \"Trời ___ lạnh, tôi ___ muốn ở trong nhà.\" (mối quan hệ tỉ lệ thuận)<span class='zh'>天气越冷我越想待在家，选哪个？</span>", "opts": ["ngại...ngại", "rủ...rủ", "càng...càng", "đặt...đặt"], "ans": 2, "exp": "\"càng...càng\" diễn tả tỉ lệ thuận."}, {"q": "Câu nào SAI ngữ pháp?<span class='zh'>哪句语法错误？</span>", "opts": ["Nhiều người đi ngại khám bệnh vì sợ tốn tiền.", "Nhiều người ngại đi khám bệnh vì sợ tốn tiền.", "Càng về cuối năm, công việc càng nhiều.", "Tôi rủ cả nhà đi ăn tối ở ngoài."], "ans": 0, "exp": "\"ngại\" phải đứng TRƯỚC động từ \"đi\", không chen vào giữa."}];
+
+buildWB('wb137');
+buildOrder('order137', order137Data);
+buildMCQ('mcq137', mcqData137, 'mcqs137');
+
+</script>
+</body>
+</html>
